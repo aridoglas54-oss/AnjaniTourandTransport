@@ -666,7 +666,7 @@
                         <div class="space-y-3">
                             <div class="flex items-baseline justify-between">
                                 <span class="text-xs text-anjani-muted" data-i18n="start_from">Mulai Dari</span>
-                                <span class="font-display text-xl font-semibold text-anjani-dark tabular-nums">Rp 700.000<span class="font-sans text-xs font-normal text-anjani-muted">/pax</span></span>
+                                <span class="font-display text-xl font-semibold text-anjani-dark tabular-nums">Rp 700.000<span class="font-sans text-xs font-normal text-anjani-muted">/trip</span></span>
                             </div>
                             <div class="grid grid-cols-5 gap-2">
                                 <button type="button" onclick="openPackageModal('ubud')" class="col-span-2 py-2.5 px-3 rounded-xl border border-anjani-peach/70 text-anjani-ink hover:bg-anjani-sand text-xs font-semibold transition flex items-center justify-center gap-1.5">
@@ -716,7 +716,7 @@
                         <div class="space-y-3">
                             <div class="flex items-baseline justify-between">
                                 <span class="text-xs text-anjani-muted" data-i18n="start_from">Mulai Dari</span>
-                                <span class="font-display text-xl font-semibold text-anjani-dark tabular-nums">Rp 700.000<span class="font-sans text-xs font-normal text-anjani-muted">/pax</span></span>
+                                <span class="font-display text-xl font-semibold text-anjani-dark tabular-nums">Rp 700.000<span class="font-sans text-xs font-normal text-anjani-muted">/trip</span></span>
                             </div>
                             <div class="grid grid-cols-5 gap-2">
                                 <button type="button" onclick="openPackageModal('adventure')" class="col-span-2 py-2.5 px-3 rounded-xl border border-anjani-peach/70 text-anjani-ink hover:bg-anjani-sand text-xs font-semibold transition flex items-center justify-center gap-1.5">
@@ -766,7 +766,7 @@
                         <div class="space-y-3">
                             <div class="flex items-baseline justify-between">
                                 <span class="text-xs text-anjani-muted" data-i18n="start_from">Mulai Dari</span>
-                                <span class="font-display text-xl font-semibold text-anjani-dark tabular-nums">Rp 400.000<span class="font-sans text-xs font-normal text-anjani-muted">/pax</span></span>
+                                <span class="font-display text-xl font-semibold text-anjani-dark tabular-nums">Rp 400.000<span class="font-sans text-xs font-normal text-anjani-muted">/trip</span></span>
                             </div>
                             <div class="grid grid-cols-5 gap-2">
                                 <button type="button" onclick="openPackageModal('airport')" class="col-span-2 py-2.5 px-3 rounded-xl border border-anjani-peach/70 text-anjani-ink hover:bg-anjani-sand text-xs font-semibold transition flex items-center justify-center gap-1.5">
@@ -1241,12 +1241,8 @@
                     </div>
                 </div>
 
-                <!-- Estimasi Harga & CTA -->
-                <div class="pt-3.5 border-t border-anjani-peach/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <div>
-                        <span class="text-xs text-anjani-muted block" data-i18n="modal_est_label">Estimasi Total (per pax × peserta)</span>
-                        <span id="modal-total-price" class="font-display text-2xl font-semibold text-anjani-dark tabular-nums"></span>
-                    </div>
+                <!-- CTA -->
+                <div class="pt-3.5 border-t border-anjani-peach/35 flex justify-end">
                     <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-anjani-primary hover:bg-anjani-dark text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-anjani-primary/25 transition flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
                         <span data-i18n="modal_book_wa">Pesan via WhatsApp</span>
@@ -2016,7 +2012,6 @@
             const guestsInput = document.getElementById('modal-guests');
             const guests = Math.max(1, Math.min(30, parseInt(guestsInput.value || '1', 10)));
             const date = document.getElementById('modal-date').value;
-            document.getElementById('modal-total-price').textContent = formatIDR(pkg.price * guests);
             document.getElementById('modal-wa-btn').href = buildWaUrl(getPkgWaMessage(activeModalPkgId, date, guests));
         }
 
