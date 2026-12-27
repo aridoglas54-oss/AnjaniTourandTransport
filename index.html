@@ -3,669 +3,1795 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anjani Tour And Transport - Agen Tour & Travel Terpercaya</title>
+    <title>Anjani Tour And Transport — Agen Tour &amp; Travel Bali</title>
+    <meta name="description" content="Jelajahi keindahan Ubud dan seluruh penjuru Bali bersama Anjani Tour And Transport. Paket wisata privat, sopir berpengalaman, harga transparan, dan layanan antar-jemput bandara 24/7.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E98B50'/%3E%3Cstop offset='100%25' stop-color='%23BC4F4F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23FEF2A0' stroke-width='3'/%3E%3Cpolygon points='32,16 38,32 32,48 26,32' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23BC4F4F'/%3E%3C/svg%3E">
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Konfigurasi Warna Kustom Tailwind dari Palet Color Hunt -->
+    <!-- Konfigurasi Tema Hangat Anjani (Color Hunt Palette) -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         anjani: {
+                            cream: '#FFFBF5',
+                            sand: '#FBF2E4',
                             light: '#FEF2A0',   /* Kuning Muda */
                             peach: '#F3CD97',   /* Peach */
-                            primary: '#E98B50', /* Oranye */
+                            primary: '#E98B50', /* Oranye Sunset */
+                            deep: '#D46D31',    /* Oranye Hangat Hover */
                             dark: '#BC4F4F',    /* Merah Bata */
+                            ink: '#1F1815',     /* Charcoal Hangat */
+                            muted: '#665850',   /* Cokelat Abu Lembut */
                         }
+                    },
+                    fontFamily: {
+                        display: ['"Fraunces"', '"Noto Sans JP"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans JP"', 'system-ui', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
 
-    <!-- FontAwesome Free untuk Icon -->
+    <!-- Google Fonts: Fraunces (Editorial Display) + Plus Jakarta Sans + Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Free -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        /* Transisi halus saat ganti bahasa */
-        [data-i18n] { transition: opacity 0.25s ease-in-out; }
+        :root {
+            --anjani-cream: #FFFBF5;
+            --anjani-sand: #FBF2E4;
+            --anjani-light: #FEF2A0;
+            --anjani-peach: #F3CD97;
+            --anjani-primary: #E98B50;
+            --anjani-dark: #BC4F4F;
+            --anjani-ink: #1F1815;
+        }
+
+        html {
+            scroll-padding-top: 5.5rem;
+            background-color: var(--anjani-cream);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
+            background-color: var(--anjani-cream);
+            color: #2A211D;
+            overflow-x: clip;
+        }
+
+        /* Halus saat ganti bahasa */
+        [data-i18n] {
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        /* Indikator progres baca di bagian atas viewport (Scroll-Driven Animation) */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--anjani-light), var(--anjani-primary), var(--anjani-dark));
+            transform-origin: 0 50%;
+            transform: scaleX(0);
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+            .scroll-progress {
+                animation: progress-grow linear both;
+                animation-timeline: scroll(block root);
+                animation-range: 0% 100%;
+            }
+            @keyframes progress-grow {
+                from { transform: scaleX(0); }
+                to { transform: scaleX(1); }
+            }
+        }
+
+        /* Navbar dinamis saat di-scroll */
+        #navbar {
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, height 0.3s ease;
+        }
+
+        #navbar.scrolled {
+            background-color: rgba(255, 251, 245, 0.98);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-color: rgba(233, 139, 80, 0.22);
+            box-shadow: 0 10px 30px -12px rgba(31, 24, 21, 0.12);
+        }
+
+        #navbar .nav-brand-text,
+        #navbar .nav-link,
+        #navbar .lang-btn,
+        #navbar .lang-sep,
+        #navbar #menu-btn {
+            transition: color 0.25s ease;
+        }
+
+        #navbar:not(.scrolled) .nav-brand-text { color: #FFFFFF; }
+        #navbar:not(.scrolled) .nav-link { color: rgba(255, 255, 255, 0.88); }
+        #navbar:not(.scrolled) .nav-link:hover { color: var(--anjani-light); }
+        #navbar:not(.scrolled) .lang-wrap { border-color: rgba(255, 255, 255, 0.25); }
+        #navbar:not(.scrolled) .lang-btn { color: rgba(255, 255, 255, 0.72); }
+        #navbar:not(.scrolled) .lang-btn.is-active { color: var(--anjani-light); font-weight: 700; }
+        #navbar:not(.scrolled) .lang-sep { color: rgba(255, 255, 255, 0.35); }
+        #navbar:not(.scrolled) #menu-btn { color: #FFFFFF; }
+
+        #navbar.scrolled .nav-brand-text { color: var(--anjani-ink); }
+        #navbar.scrolled .nav-link { color: #4A3E37; }
+        #navbar.scrolled .nav-link:hover { color: var(--anjani-primary); }
+        #navbar.scrolled .lang-wrap { border-color: rgba(42, 33, 29, 0.12); }
+        #navbar.scrolled .lang-btn { color: #8A7B72; }
+        #navbar.scrolled .lang-btn.is-active { color: var(--anjani-dark); font-weight: 700; }
+        #navbar.scrolled .lang-sep { color: #D4C5B9; }
+        #navbar.scrolled #menu-btn { color: var(--anjani-ink); }
+
+        /* Hero Ken Burns & Parallax (hanya jika reduced-motion tidak aktif) */
+        .hero-bg-wrap {
+            overflow: clip;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-media {
+                animation: ken-burns 24s ease-in-out infinite alternate;
+                will-change: transform;
+            }
+            @keyframes ken-burns {
+                0% { transform: scale(1.03) translate3d(0, 0, 0); }
+                100% { transform: scale(1.11) translate3d(-1.5%, -1%, 0); }
+            }
+
+            @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+                .hero-parallax {
+                    animation: hero-shift linear both;
+                    animation-timeline: scroll(block root);
+                    animation-range: 0px 900px;
+                }
+                @keyframes hero-shift {
+                    from { transform: translateY(0px); }
+                    to { transform: translateY(130px); }
+                }
+            }
+
+            .hero-enter {
+                animation: hero-fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+            .hero-enter-delay-1 { animation-delay: 0.08s; }
+            .hero-enter-delay-2 { animation-delay: 0.18s; }
+            .hero-enter-delay-3 { animation-delay: 0.28s; }
+            @keyframes hero-fade-up {
+                from { opacity: 0; transform: translateY(22px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+
+        /* Marquee destinasi dengan tombol Pause/Play */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .marquee-track {
+                animation: marquee-scroll 38s linear infinite;
+            }
+            .marquee-viewport:hover .marquee-track,
+            .marquee-viewport.is-paused .marquee-track {
+                animation-play-state: paused;
+            }
+            @keyframes marquee-scroll {
+                from { transform: translateX(0); }
+                to { transform: translateX(-50%); }
+            }
+        }
+
+        /* Scroll Reveal — Progressive Enhancement + fallback IntersectionObserver */
+        .reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            @supports ((animation-timeline: view()) and (animation-range: entry)) {
+                .reveal {
+                    animation: card-entry linear backwards;
+                    animation-timeline: view(block);
+                    animation-range: entry 0% entry 35%;
+                }
+                @keyframes card-entry {
+                    from {
+                        opacity: 0;
+                        transform: translateY(28px) scale(0.985);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0) scale(1);
+                    }
+                }
+            }
+
+            /* Fallback class dipakai JS hanya bila browser belum dukung view() */
+            .reveal.io-init {
+                opacity: 0;
+                transform: translateY(26px);
+                transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .reveal.io-init.is-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Kartu Paket Interaktif */
+        .tour-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .tour-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px -18px rgba(31, 24, 21, 0.16);
+            border-color: rgba(233, 139, 80, 0.45);
+        }
+        .tour-card.is-filtered-out {
+            display: none;
+        }
+
+        /* Native <dialog> — Modern Web Guidance (top-layer animation + scroll containment) */
+        dialog {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            max-width: min(94vw, 48rem);
+            width: 100%;
+            max-height: 92vh;
+            overflow: visible;
+            opacity: 0;
+            transition-property: opacity, transform, display, overlay;
+            transition-duration: 0.28s;
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            transition-behavior: allow-discrete;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            dialog {
+                transform: translateY(18px) scale(0.96);
+            }
+        }
+
+        dialog:modal {
+            overscroll-behavior: contain;
+            margin: auto;
+        }
+
+        dialog::backdrop {
+            overflow: hidden;
+            overscroll-behavior: contain;
+            background-color: rgba(24, 18, 15, 0);
+            backdrop-filter: blur(0px);
+            transition-property: background-color, backdrop-filter, display, overlay;
+            transition-duration: 0.28s;
+            transition-timing-function: ease-out;
+            transition-behavior: allow-discrete;
+        }
+
+        :is(dialog[open]):where(:not([data-closing])) {
+            opacity: 1;
+            @starting-style {
+                opacity: 0;
+            }
+            @media (prefers-reduced-motion: no-preference) {
+                transform: translateY(0) scale(1);
+                @starting-style {
+                    transform: translateY(18px) scale(0.96);
+                }
+            }
+            &::backdrop {
+                background-color: rgba(24, 18, 15, 0.68);
+                backdrop-filter: blur(5px);
+                @starting-style {
+                    background-color: rgba(24, 18, 15, 0);
+                    backdrop-filter: blur(0px);
+                }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            dialog,
+            dialog::backdrop {
+                transition-duration: 0.1s;
+            }
+        }
+
+        /* Lightbox lebih lebar */
+        #lightbox-dialog {
+            max-width: min(94vw, 60rem);
+        }
+
+        /* Native <details> FAQ chevron animation */
+        details.faq-item summary {
+            list-style: none;
+            cursor: pointer;
+        }
+        details.faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        details.faq-item .faq-chevron {
+            transition: transform 0.25s ease;
+        }
+        details.faq-item[open] .faq-chevron {
+            transform: rotate(180deg);
+        }
+        details.faq-item[open] {
+            border-color: rgba(233, 139, 80, 0.45);
+            background-color: #FFFFFF;
+            box-shadow: 0 12px 28px -16px rgba(31, 24, 21, 0.12);
+        }
+
+        /* Floating WhatsApp Button smooth expand */
+        .wa-fab .wa-fab-label {
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            transition: max-width 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
+            margin-left: 0;
+        }
+        .wa-fab:hover .wa-fab-label,
+        .wa-fab:focus-visible .wa-fab-label {
+            max-width: 11rem;
+            opacity: 1;
+            margin-left: 0.55rem;
+        }
+
+        /* Noise / warm editorial glow untuk Contact card */
+        .contact-glow {
+            background:
+                radial-gradient(ellipse 65% 55% at 12% 15%, rgba(254, 242, 160, 0.28), transparent 65%),
+                radial-gradient(ellipse 55% 60% at 90% 85%, rgba(188, 79, 79, 0.55), transparent 60%),
+                linear-gradient(135deg, #E98B50 0%, #D26939 50%, #B44848 100%);
+        }
+
+        /* Garis tekstur halus pada section krem */
+        .warm-pattern {
+            background-image: radial-gradient(rgba(188, 79, 79, 0.055) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Filter tab active */
+        .filter-btn.is-active,
+        .filter-btn.is-active:hover,
+        .filter-btn.is-active:focus,
+        .filter-btn.is-active:focus-visible {
+            background-color: var(--anjani-ink);
+            color: #FFFFFF;
+            border-color: var(--anjani-ink);
+            box-shadow: 0 8px 20px -8px rgba(31, 24, 21, 0.45);
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-anjani-cream text-[#2A211D] antialiased selection:bg-anjani-light selection:text-anjani-ink">
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" aria-hidden="true"></div>
 
     <!-- Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 transition-all duration-300" id="navbar">
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-transparent" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#home" class="flex items-center gap-2">
-                <div class="w-10 h-10 rounded-xl bg-anjani-primary flex items-center justify-center text-white font-bold text-xl shadow-md shadow-anjani-primary/20">
-                    <i class="fa-solid fa-compass"></i>
+            <a href="#home" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-anjani-primary rounded-xl">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-anjani-primary to-anjani-dark flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-anjani-primary/25 transition-transform duration-300 group-hover:rotate-12">
+                    <i class="fa-solid fa-compass" aria-hidden="true"></i>
                 </div>
-                <span class="text-xl font-bold tracking-tight text-slate-900">Anjani<span class="text-anjani-primary">Tour</span></span>
+                <div class="flex flex-col leading-none">
+                    <span class="nav-brand-text text-lg sm:text-xl font-display font-semibold tracking-tight">Anjani<span class="text-anjani-primary">Tour</span></span>
+                    <span class="text-[10px] font-medium tracking-[0.18em] uppercase text-anjani-primary/90 mt-0.5">Bali, Indonesia</span>
+                </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-600">
-                <a href="#home" class="hover:text-anjani-primary transition" data-i18n="nav_home">Beranda</a>
-                <a href="#packages" class="hover:text-anjani-primary transition" data-i18n="nav_packages">Paket Tour</a>
-                <a href="#features" class="hover:text-anjani-primary transition" data-i18n="nav_features">Keunggulan</a>
-                <a href="#testimonials" class="hover:text-anjani-primary transition" data-i18n="nav_testimonials">Testimoni</a>
-                <a href="#contact" class="hover:text-anjani-primary transition" data-i18n="nav_contact">Kontak</a>
+            <nav class="hidden md:flex items-center gap-7 font-medium text-sm" aria-label="Navigasi utama">
+                <a href="#home" class="nav-link" data-i18n="nav_home">Beranda</a>
+                <a href="#packages" class="nav-link" data-i18n="nav_packages">Paket Tour</a>
+                <a href="#gallery" class="nav-link" data-i18n="nav_gallery">Destinasi</a>
+                <a href="#features" class="nav-link" data-i18n="nav_features">Keunggulan</a>
+                <a href="#testimonials" class="nav-link" data-i18n="nav_testimonials">Testimoni</a>
+                <a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a>
             </nav>
 
             <div class="hidden md:flex items-center gap-4">
-                <!-- Tombol Ganti Bahasa Desktop -->
-                <div class="flex items-center gap-2 text-sm font-medium text-slate-400 border-r border-slate-200 pr-4">
-                    <button id="lang-id" class="text-anjani-primary font-bold hover:text-anjani-dark transition" onclick="changeLanguage('id')">ID</button>
-                    <span>|</span>
-                    <button id="lang-en" class="hover:text-anjani-primary transition" onclick="changeLanguage('en')">EN</button>
-                    <span>|</span>
-                    <button id="lang-ja" class="hover:text-anjani-primary transition" onclick="changeLanguage('ja')">日本語</button>
+                <!-- Ganti Bahasa Desktop -->
+                <div class="lang-wrap flex items-center gap-1.5 text-xs font-semibold tracking-wide border-r pr-4">
+                    <button type="button" id="lang-id" class="lang-btn is-active px-1.5 py-1 rounded-md hover:opacity-100 transition" onclick="changeLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
+                    <span class="lang-sep" aria-hidden="true">·</span>
+                    <button type="button" id="lang-en" class="lang-btn px-1.5 py-1 rounded-md hover:opacity-100 transition" onclick="changeLanguage('en')" aria-label="English">EN</button>
+                    <span class="lang-sep" aria-hidden="true">·</span>
+                    <button type="button" id="lang-ja" class="lang-btn px-1.5 py-1 rounded-md hover:opacity-100 transition" onclick="changeLanguage('ja')" aria-label="日本語">日本語</button>
                 </div>
 
-                <a href="https://wa.me/6281547360113" target="_blank" rel="noopener noreferrer" class="bg-anjani-primary hover:bg-anjani-dark text-white px-5 py-2.5 rounded-xl font-medium text-sm shadow-lg shadow-anjani-primary/20 transition flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-lg"></i> <span data-i18n="btn_contact">Hubungi Kami</span>
+                <a href="https://wa.me/6281547360113" target="_blank" rel="noopener noreferrer" data-wa-generic class="bg-anjani-primary hover:bg-anjani-dark text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-lg shadow-anjani-primary/25 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+                    <span data-i18n="btn_contact">Hubungi Kami</span>
                 </a>
             </div>
 
             <!-- Mobile Menu Button -->
-            <button class="md:hidden text-slate-700 text-xl focus:outline-none p-2" id="menu-btn" aria-label="Buka menu navigasi" aria-expanded="false">
-                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            <button type="button" class="md:hidden text-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-anjani-primary p-2 rounded-lg" id="menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+                <i class="fa-solid fa-bars" id="menu-icon" aria-hidden="true"></i>
             </button>
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-4 space-y-2 shadow-lg" id="mobile-menu">
-            <a href="#home" class="block py-2 text-slate-600 font-medium hover:text-anjani-primary" data-i18n="nav_home">Beranda</a>
-            <a href="#packages" class="block py-2 text-slate-600 font-medium hover:text-anjani-primary" data-i18n="nav_packages">Paket Tour</a>
-            <a href="#features" class="block py-2 text-slate-600 font-medium hover:text-anjani-primary" data-i18n="nav_features">Keunggulan</a>
-            <a href="#testimonials" class="block py-2 text-slate-600 font-medium hover:text-anjani-primary" data-i18n="nav_testimonials">Testimoni</a>
-            <a href="#contact" class="block py-2 text-slate-600 font-medium hover:text-anjani-primary" data-i18n="nav_contact">Kontak</a>
+        <div class="hidden md:hidden bg-anjani-cream/98 backdrop-blur-lg border-b border-anjani-peach/40 px-5 pt-3 pb-5 space-y-1 shadow-xl" id="mobile-menu">
+            <a href="#home" class="block py-2.5 text-[#3B312B] font-medium hover:text-anjani-primary border-b border-anjani-peach/20" data-i18n="nav_home">Beranda</a>
+            <a href="#packages" class="block py-2.5 text-[#3B312B] font-medium hover:text-anjani-primary border-b border-anjani-peach/20" data-i18n="nav_packages">Paket Tour</a>
+            <a href="#gallery" class="block py-2.5 text-[#3B312B] font-medium hover:text-anjani-primary border-b border-anjani-peach/20" data-i18n="nav_gallery">Destinasi</a>
+            <a href="#features" class="block py-2.5 text-[#3B312B] font-medium hover:text-anjani-primary border-b border-anjani-peach/20" data-i18n="nav_features">Keunggulan</a>
+            <a href="#testimonials" class="block py-2.5 text-[#3B312B] font-medium hover:text-anjani-primary border-b border-anjani-peach/20" data-i18n="nav_testimonials">Testimoni</a>
+            <a href="#faq" class="block py-2.5 text-[#3B312B] font-medium hover:text-anjani-primary" data-i18n="nav_faq">FAQ</a>
 
-            <!-- Tombol Ganti Bahasa Mobile -->
-            <div class="flex justify-center gap-4 py-3 border-y border-slate-100 text-sm text-slate-500 my-2">
-                <button id="mob-lang-id" class="text-anjani-primary font-bold" onclick="changeLanguage('id')">ID</button>
-                <button id="mob-lang-en" class="hover:text-anjani-primary" onclick="changeLanguage('en')">EN</button>
-                <button id="mob-lang-ja" class="hover:text-anjani-primary" onclick="changeLanguage('ja')">日本語</button>
+            <!-- Ganti Bahasa Mobile -->
+            <div class="flex justify-center gap-3 py-3 border-y border-anjani-peach/30 text-sm my-3">
+                <button type="button" id="mob-lang-id" class="px-3 py-1 rounded-full bg-anjani-primary text-white font-semibold" onclick="changeLanguage('id')">ID</button>
+                <button type="button" id="mob-lang-en" class="px-3 py-1 rounded-full text-anjani-muted hover:text-anjani-primary" onclick="changeLanguage('en')">EN</button>
+                <button type="button" id="mob-lang-ja" class="px-3 py-1 rounded-full text-anjani-muted hover:text-anjani-primary" onclick="changeLanguage('ja')">日本語</button>
             </div>
 
-            <div class="pt-2">
-                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="w-full bg-anjani-primary hover:bg-anjani-dark text-white text-center py-2.5 rounded-xl font-medium block shadow-md transition">
-                    <i class="fa-brands fa-whatsapp mr-2"></i> <span data-i18n="btn_contact">Hubungi Kami</span>
-                </a>
-            </div>
+            <a href="https://wa.me/6281547360113" target="_blank" rel="noopener noreferrer" data-wa-generic class="w-full bg-anjani-primary hover:bg-anjani-dark text-white text-center py-3 rounded-xl font-semibold flex items-center justify-center gap-2 shadow-md transition">
+                <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+                <span data-i18n="btn_contact">Hubungi Kami</span>
+            </a>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative pt-32 pb-20 md:pt-40 md:pb-32 bg-slate-900 text-white overflow-hidden">
-        <div class="absolute inset-0 z-0 opacity-40">
-            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2000&q=80" alt="Ubud Rice Terrace" class="w-full h-full object-cover object-center">
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent z-0"></div>
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-[92vh] sm:min-h-[88vh] flex items-center bg-anjani-ink text-white hero-bg-wrap pt-28 pb-28 md:pt-36 md:pb-36">
+            <div class="absolute inset-0 z-0 hero-parallax">
+                <img
+                    src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2000&q=85"
+                    alt="Pura Ulun Danu Beratan di tepi Danau Beratan, Bedugul, Bali"
+                    fetchpriority="high"
+                    class="w-full h-full object-cover object-center hero-media opacity-80"
+                >
+            </div>
+            <!-- Overlay gradasi hangat agar headline sangat kontras dan atmosfer Bali terasa hidup -->
+            <div class="absolute inset-0 z-0 bg-gradient-to-r from-[#1A120E]/90 via-[#1A120E]/60 to-[#1A120E]/25"></div>
+            <div class="absolute inset-0 z-0 bg-gradient-to-t from-[#1A120E]/85 via-transparent to-[#1A120E]/45"></div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
-            <div class="max-w-3xl">
-                <span class="inline-flex items-center gap-2 bg-anjani-primary/20 border border-anjani-primary/30 text-anjani-peach px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6">
-                    <i class="fa-solid fa-star"></i> <span data-i18n="hero_badge">Pengalaman Liburan Terbaik 2026</span>
-                </span>
-                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight mb-6" data-i18n="hero_title">
-                    Jelajahi Keindahan Destinasi Bersama Anjani Tour
-                </h1>
-                <p class="text-lg md:text-xl text-slate-300 mb-8 leading-relaxed" data-i18n="hero_desc">
-                    Nikmati perjalanan wisata eksklusif yang dirancang khusus untuk kenyamanan Anda. Mulai dari budaya lokal yang autentik hingga pemandangan alam memukau.
-                </p>
-                <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
-                    <a href="#packages" class="w-full sm:w-auto bg-anjani-primary hover:bg-anjani-dark text-white font-semibold px-8 py-4 rounded-xl shadow-xl shadow-anjani-primary/30 transition flex items-center justify-center gap-2">
-                        <span data-i18n="btn_view_packages">Lihat Paket Tour</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                    <a href="https://wa.me/6281547360113" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-white/10 hover:bg-white/25 border border-white/20 text-white font-semibold px-8 py-4 rounded-xl backdrop-blur-sm transition flex items-center justify-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-anjani-peach text-xl"></i> <span data-i18n="btn_ask_consultant">Tanya Konsultan</span>
-                    </a>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+                    <div class="lg:col-span-8 text-center lg:text-left">
+                        <!-- Editorial Eyebrow Line (bukan pill berkedip) -->
+                        <div class="hero-enter inline-flex items-center gap-3 text-anjani-light text-xs font-semibold uppercase tracking-[0.22em] mb-6">
+                            <span class="w-8 h-px bg-anjani-light/80" aria-hidden="true"></span>
+                            <span data-i18n="hero_badge">Pengalaman Liburan Terbaik 2026</span>
+                        </div>
+
+                        <h1 class="hero-enter hero-enter-delay-1 font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-semibold tracking-tight leading-[1.08] mb-6 text-white" data-i18n="hero_title">
+                            Jelajahi Keindahan Destinasi Bersama Anjani Tour
+                        </h1>
+
+                        <p class="hero-enter hero-enter-delay-2 text-base sm:text-lg md:text-xl text-white/85 mb-9 leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="hero_desc">
+                            Nikmati perjalanan wisata eksklusif yang dirancang khusus untuk kenyamanan Anda. Mulai dari budaya lokal yang autentik hingga pemandangan alam memukau.
+                        </p>
+
+                        <div class="hero-enter hero-enter-delay-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#packages" class="w-full sm:w-auto bg-anjani-primary hover:bg-anjani-dark text-white font-semibold px-8 py-4 rounded-xl shadow-xl shadow-black/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5 group">
+                                <span data-i18n="btn_view_packages">Lihat Paket Tour</span>
+                                <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://wa.me/6281547360113" target="_blank" rel="noopener noreferrer" data-wa-generic class="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-7 py-4 rounded-xl backdrop-blur-md transition-all flex items-center justify-center gap-2.5">
+                                <i class="fa-brands fa-whatsapp text-anjani-light text-xl" aria-hidden="true"></i>
+                                <span data-i18n="btn_ask_consultant">Tanya Konsultan</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Trust Stats di sisi kanan (Desktop) -->
+                    <div class="lg:col-span-4 hero-enter hero-enter-delay-3">
+                        <div class="bg-[#1F1815]/55 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 grid grid-cols-3 lg:grid-cols-1 gap-4 text-center lg:text-left">
+                            <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-4 lg:pb-4 lg:border-b border-white/10">
+                                <span class="font-display text-2xl sm:text-3xl font-semibold text-anjani-light tabular-nums">4.9</span>
+                                <div>
+                                    <div class="text-amber-400 text-[10px] sm:text-xs mb-0.5">
+                                        <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                                    </div>
+                                    <p class="text-xs text-white/80" data-i18n="stat_rating">299+ Ulasan Puas</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-4 lg:pb-4 lg:border-b border-white/10">
+                                <span class="font-display text-2xl sm:text-3xl font-semibold text-anjani-peach tabular-nums">24/7</span>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-white" data-i18n="stat_support_title">Respon Cepat</p>
+                                    <p class="text-[11px] sm:text-xs text-white/70 hidden sm:block" data-i18n="stat_support_desc">Siap jemput &amp; konsultasi kapan saja</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-4">
+                                <span class="font-display text-2xl sm:text-3xl font-semibold text-white tabular-nums">100%</span>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-white" data-i18n="stat_private_title">Private Tour</p>
+                                    <p class="text-[11px] sm:text-xs text-white/70 hidden sm:block" data-i18n="stat_private_desc">Jadwal fleksibel tanpa digabung</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Quick Search / Info Bar -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-primary flex items-center justify-center text-xl font-bold shrink-0">
-                    <i class="fa-solid fa-map-location-dot"></i>
+        <!-- Interactive Quick Trip Planner Bar (straddling hero) -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 relative z-20" aria-label="Perencana Perjalanan Cepat">
+            <form id="quick-planner" class="bg-white rounded-2xl shadow-[0_24px_60px_-20px_rgba(31,24,21,0.18)] border border-anjani-peach/35 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4 items-end">
+                <div class="lg:col-span-4">
+                    <label for="qp-package" class="block text-[11px] font-bold uppercase tracking-wider text-anjani-muted mb-1.5">
+                        <i class="fa-solid fa-route text-anjani-primary mr-1" aria-hidden="true"></i>
+                        <span data-i18n="qp_pkg_label">Pilih Paket / Layanan</span>
+                    </label>
+                    <select id="qp-package" class="w-full h-12 px-3.5 rounded-xl bg-anjani-cream border border-anjani-peach/45 text-sm font-medium text-anjani-ink focus:outline-none focus:ring-2 focus:ring-anjani-primary/40 focus:border-anjani-primary transition">
+                        <option value="ubud" data-i18n="pkg1_title">Ubud Cultural &amp; Nature Escape</option>
+                        <option value="adventure" data-i18n="pkg2_title">Bali Island Adventure &amp; Sunset</option>
+                        <option value="airport" data-i18n="pkg3_title">Airport Pick Up &amp; Drop Off</option>
+                        <option value="custom" data-i18n="qp_opt_custom">Custom Private Tour (Bali)</option>
+                    </select>
                 </div>
-                <div>
-                    <h4 class="font-semibold text-slate-900" data-i18n="info1_title">Destinasi Pilihan</h4>
-                    <p class="text-xs text-slate-500" data-i18n="info1_desc">Ubud, Bali, Lombok & Sekitarnya</p>
+
+                <div class="lg:col-span-3">
+                    <label for="qp-date" class="block text-[11px] font-bold uppercase tracking-wider text-anjani-muted mb-1.5">
+                        <i class="fa-regular fa-calendar text-anjani-primary mr-1" aria-hidden="true"></i>
+                        <span data-i18n="qp_date_label">Tanggal Rencana</span>
+                    </label>
+                    <input id="qp-date" type="date" class="w-full h-12 px-3.5 rounded-xl bg-anjani-cream border border-anjani-peach/45 text-sm font-medium text-anjani-ink focus:outline-none focus:ring-2 focus:ring-anjani-primary/40 focus:border-anjani-primary transition">
+                </div>
+
+                <div class="lg:col-span-2">
+                    <label for="qp-guests" class="block text-[11px] font-bold uppercase tracking-wider text-anjani-muted mb-1.5">
+                        <i class="fa-solid fa-user-group text-anjani-primary mr-1" aria-hidden="true"></i>
+                        <span data-i18n="qp_guests_label">Peserta</span>
+                    </label>
+                    <select id="qp-guests" class="w-full h-12 px-3.5 rounded-xl bg-anjani-cream border border-anjani-peach/45 text-sm font-medium text-anjani-ink focus:outline-none focus:ring-2 focus:ring-anjani-primary/40 focus:border-anjani-primary transition">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="8">7–8</option>
+                        <option value="10">9+</option>
+                    </select>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <button type="submit" class="w-full h-12 bg-anjani-ink hover:bg-anjani-dark text-white font-semibold text-sm rounded-xl shadow-lg shadow-anjani-ink/20 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-anjani-light text-lg" aria-hidden="true"></i>
+                        <span data-i18n="qp_btn">Cek Jadwal &amp; Harga</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Destination Ticker Marquee (dengan tombol Pause/Play untuk aksesibilitas WCAG 2.2.2) -->
+        <section class="mt-10 bg-anjani-sand border-y border-anjani-peach/40 py-3.5 overflow-hidden" aria-label="Destinasi Populer">
+            <div class="max-w-7xl mx-auto px-4 flex items-center gap-3">
+                <div class="marquee-viewport flex-1 overflow-hidden" id="marquee-viewport">
+                    <div class="marquee-track text-sm font-medium text-[#5A4436] tracking-wide">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-sun text-anjani-primary text-xs" aria-hidden="true"></i> Tegalalang Ubud</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-water text-anjani-primary text-xs" aria-hidden="true"></i> Pura Uluwatu</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-mountain-sun text-anjani-primary text-xs" aria-hidden="true"></i> Kintamani &amp; Batur</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-umbrella-beach text-anjani-primary text-xs" aria-hidden="true"></i> Nusa Penida</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-torii-gate text-anjani-primary text-xs" aria-hidden="true"></i> Tanah Lot Sunset</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-person-swimming text-anjani-primary text-xs" aria-hidden="true"></i> Ayung River Rafting</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-plane-arrival text-anjani-primary text-xs" aria-hidden="true"></i> Bandara Ngurah Rai</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-compass text-anjani-primary text-xs" aria-hidden="true"></i> Bedugul &amp; Lovina</span>
+                        <!-- Duplikasi mulus untuk loop kontinu -->
+                        <span class="flex items-center gap-2.5" aria-hidden="true"><i class="fa-solid fa-sun text-anjani-primary text-xs"></i> Tegalalang Ubud</span>
+                        <span class="flex items-center gap-2.5" aria-hidden="true"><i class="fa-solid fa-water text-anjani-primary text-xs"></i> Pura Uluwatu</span>
+                        <span class="flex items-center gap-2.5" aria-hidden="true"><i class="fa-solid fa-mountain-sun text-anjani-primary text-xs"></i> Kintamani &amp; Batur</span>
+                        <span class="flex items-center gap-2.5" aria-hidden="true"><i class="fa-solid fa-umbrella-beach text-anjani-primary text-xs"></i> Nusa Penida</span>
+                        <span class="flex items-center gap-2.5" aria-hidden="true"><i class="fa-solid fa-torii-gate text-anjani-primary text-xs"></i> Tanah Lot Sunset</span>
+                        <span class="flex items-center gap-2.5" aria-hidden="true"><i class="fa-solid fa-person-swimming text-anjani-primary text-xs"></i> Ayung River Rafting</span>
+                        <span class="flex items-center gap-2.5" aria-hidden="true"><i class="fa-solid fa-plane-arrival text-anjani-primary text-xs"></i> Bandara Ngurah Rai</span>
+                        <span class="flex items-center gap-2.5" aria-hidden="true"><i class="fa-solid fa-compass text-anjani-primary text-xs"></i> Bedugul &amp; Lovina</span>
+                    </div>
+                </div>
+                <button type="button" id="marquee-toggle" class="shrink-0 w-8 h-8 rounded-full border border-anjani-peach/70 bg-white/80 hover:bg-white text-anjani-dark text-xs flex items-center justify-center transition focus:outline-none focus-visible:ring-2 focus-visible:ring-anjani-primary" aria-label="Jeda teks berjalan">
+                    <i class="fa-solid fa-pause" id="marquee-icon" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 reveal">
+                <div class="max-w-xl">
+                    <div class="inline-flex items-center gap-2.5 text-anjani-dark text-xs font-bold uppercase tracking-[0.2em] mb-3">
+                        <span class="w-6 h-px bg-anjani-primary" aria-hidden="true"></span>
+                        <span data-i18n="pkg_section_subtitle">Paket Unggulan</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-semibold text-anjani-ink tracking-tight mb-3" data-i18n="pkg_section_title">Pilihan Tour Populer</h2>
+                    <p class="text-anjani-muted text-sm sm:text-base leading-relaxed" data-i18n="pkg_section_desc">Temukan paket perjalanan terbaik yang sudah dikurasi khusus untuk memberikan pengalaman tak terlupakan.</p>
+                </div>
+
+                <!-- Filter Kategori Interaktif -->
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori paket">
+                    <button type="button" class="filter-btn is-active px-4 py-2 rounded-full text-xs font-semibold border border-anjani-peach/50 bg-white text-anjani-muted hover:text-anjani-ink transition" data-filter="all" data-i18n="filter_all">Semua</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-anjani-peach/50 bg-white text-anjani-muted hover:text-anjani-ink transition" data-filter="culture" data-i18n="filter_culture">Budaya &amp; Alam</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-anjani-peach/50 bg-white text-anjani-muted hover:text-anjani-ink transition" data-filter="adventure" data-i18n="filter_adventure">Petualangan</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-anjani-peach/50 bg-white text-anjani-muted hover:text-anjani-ink transition" data-filter="transfer" data-i18n="filter_transfer">Transportasi</button>
                 </div>
             </div>
-            <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-primary flex items-center justify-center text-xl font-bold shrink-0">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <div>
-                    <h4 class="font-semibold text-slate-900" data-i18n="info2_title">100% Terpercaya</h4>
-                    <p class="text-xs text-slate-500" data-i18n="info2_desc">Legalitas resmi & pemandu profesional</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-primary flex items-center justify-center text-xl font-bold shrink-0">
-                    <i class="fa-solid fa-headset"></i>
-                </div>
-                <div>
-                    <h4 class="font-semibold text-slate-900" data-i18n="info3_title">Layanan 24/7</h4>
-                    <p class="text-xs text-slate-500" data-i18n="info3_desc">Siap membantu perencanaan liburan</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Packages Section -->
-    <section id="packages" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-            <span class="text-anjani-primary font-semibold text-sm uppercase tracking-wider" data-i18n="pkg_section_subtitle">Paket Unggulan</span>
-            <h2 class="text-3xl font-bold text-slate-900 mt-2 mb-4" data-i18n="pkg_section_title">Pilihan Tour Populer</h2>
-            <p class="text-slate-600" data-i18n="pkg_section_desc">Temukan paket perjalanan terbaik yang sudah dikurasi khusus untuk memberikan pengalaman tak terlupakan.</p>
-        </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8" id="packages-grid">
+                <!-- Card 1: Ubud Cultural -->
+                <article class="tour-card reveal bg-white rounded-2xl overflow-hidden border border-anjani-peach/35 shadow-sm flex flex-col group" data-category="culture">
+                    <div class="relative h-64 overflow-hidden bg-anjani-sand">
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Tegallalang_Rice_Terraces_Bali.jpg/1280px-Tegallalang_Rice_Terraces_Bali.jpg"
+                            alt="Terasering sawah Tegalalang di Ubud, Bali"
+                            loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15"></div>
+                        <span class="absolute top-4 left-4 bg-anjani-light text-anjani-ink text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm" data-i18n="pkg1_badge">Terlaris</span>
+                        <span class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm text-anjani-ink text-xs font-semibold px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock text-anjani-primary" aria-hidden="true"></i>
+                            <span data-i18n="pkg1_duration">8 Jam</span>
+                        </span>
+                        <div class="absolute bottom-3.5 left-4 flex items-center gap-1.5 text-white text-xs font-medium">
+                            <i class="fa-solid fa-star text-amber-400" aria-hidden="true"></i>
+                            <span class="font-bold">4.9</span>
+                            <span class="text-white/80" data-i18n="pkg1_review">(120 Ulasan)</span>
+                        </div>
+                    </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Card 1 -->
-            <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
-                <div class="relative h-60 overflow-hidden">
-                    <img src="https://plus.unsplash.com/premium_photo-1669317566483-d3327adeda10?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Ubud Cultural Tour" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-slate-900 text-xs font-semibold px-3 py-1.5 rounded-full shadow" data-i18n="pkg1_duration">
-                        8 Jam
-                    </span>
-                </div>
-                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-semibold text-anjani-ink mb-2 group-hover:text-anjani-dark transition-colors" data-i18n="pkg1_title">Ubud Cultural &amp; Nature Escape</h3>
+                            <p class="text-anjani-muted text-sm mb-5 leading-relaxed line-clamp-2" data-i18n="pkg1_desc">Eksplorasi keindahan terasering Tegalalang, Monkey Forest, workshop seni tradisional, dan relaksasi spa.</p>
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#5B4D45] mb-6 border-y border-anjani-peach/30 py-3">
+                                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-user-tie text-anjani-primary" aria-hidden="true"></i> <span data-i18n="fac_driver">Driver Berpengalaman</span></span>
+                                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-car text-anjani-primary" aria-hidden="true"></i> <span data-i18n="fac_transport">Transportasi</span></span>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-xs text-anjani-muted" data-i18n="start_from">Mulai Dari</span>
+                                <span class="font-display text-xl font-semibold text-anjani-dark tabular-nums">Rp 700.000<span class="font-sans text-xs font-normal text-anjani-muted">/pax</span></span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-2">
+                                <button type="button" onclick="openPackageModal('ubud')" class="col-span-2 py-2.5 px-3 rounded-xl border border-anjani-peach/70 text-anjani-ink hover:bg-anjani-sand text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                    <span data-i18n="btn_detail">Detail</span>
+                                </button>
+                                <a href="#" data-wa-pkg="ubud" target="_blank" rel="noopener noreferrer" class="col-span-3 py-2.5 px-3 rounded-xl bg-anjani-primary hover:bg-anjani-dark text-white text-xs font-semibold transition shadow-md shadow-anjani-primary/20 flex items-center justify-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
+                                    <span data-i18n="btn_book">Pesan Sekarang</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Bali Adventure -->
+                <article class="tour-card reveal bg-white rounded-2xl overflow-hidden border border-anjani-peach/35 shadow-sm flex flex-col group" data-category="adventure">
+                    <div class="relative h-64 overflow-hidden bg-anjani-sand">
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Ayung_River_Rafting_1%2C_Bali.jpg/1280px-Ayung_River_Rafting_1%2C_Bali.jpg"
+                            alt="Rafting seru di Sungai Ayung, Bali"
+                            loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15"></div>
+                        <span class="absolute top-4 left-4 bg-white/95 text-anjani-dark text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm" data-i18n="pkg2_badge">Favorit</span>
+                        <span class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm text-anjani-ink text-xs font-semibold px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock text-anjani-primary" aria-hidden="true"></i>
+                            <span data-i18n="pkg2_duration">8 Jam</span>
+                        </span>
+                        <div class="absolute bottom-3.5 left-4 flex items-center gap-1.5 text-white text-xs font-medium">
+                            <i class="fa-solid fa-star text-amber-400" aria-hidden="true"></i>
+                            <span class="font-bold">5.0</span>
+                            <span class="text-white/80" data-i18n="pkg2_review">(85 Ulasan)</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-semibold text-anjani-ink mb-2 group-hover:text-anjani-dark transition-colors" data-i18n="pkg2_title">Bali Island Adventure &amp; Sunset</h3>
+                            <p class="text-anjani-muted text-sm mb-5 leading-relaxed line-clamp-2" data-i18n="pkg2_desc">Nikmati petualangan seru rafting di Sungai Ayung, ATV ride, dan menikmati sunset spektakuler di Pura Uluwatu.</p>
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#5B4D45] mb-6 border-y border-anjani-peach/30 py-3">
+                                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-user-tie text-anjani-primary" aria-hidden="true"></i> <span data-i18n="fac_driver">Driver Berpengalaman</span></span>
+                                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-car text-anjani-primary" aria-hidden="true"></i> <span data-i18n="fac_transport">Transportasi</span></span>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-xs text-anjani-muted" data-i18n="start_from">Mulai Dari</span>
+                                <span class="font-display text-xl font-semibold text-anjani-dark tabular-nums">Rp 3.800.000<span class="font-sans text-xs font-normal text-anjani-muted">/pax</span></span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-2">
+                                <button type="button" onclick="openPackageModal('adventure')" class="col-span-2 py-2.5 px-3 rounded-xl border border-anjani-peach/70 text-anjani-ink hover:bg-anjani-sand text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                    <span data-i18n="btn_detail">Detail</span>
+                                </button>
+                                <a href="#" data-wa-pkg="adventure" target="_blank" rel="noopener noreferrer" class="col-span-3 py-2.5 px-3 rounded-xl bg-anjani-primary hover:bg-anjani-dark text-white text-xs font-semibold transition shadow-md shadow-anjani-primary/20 flex items-center justify-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
+                                    <span data-i18n="btn_book">Pesan Sekarang</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Airport Transfer -->
+                <article class="tour-card reveal bg-white rounded-2xl overflow-hidden border border-anjani-peach/35 shadow-sm flex flex-col group" data-category="transfer">
+                    <div class="relative h-64 overflow-hidden bg-anjani-sand">
+                        <img
+                            src="https://images.unsplash.com/photo-1668822452548-7d1bf939f437?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="Layanan antar jemput Bandara Ngurah Rai Bali"
+                            loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15"></div>
+                        <span class="absolute top-4 left-4 bg-white/95 text-anjani-ink text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm" data-i18n="pkg3_badge">24 Jam</span>
+                        <span class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm text-anjani-ink text-xs font-semibold px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-plane text-anjani-primary" aria-hidden="true"></i>
+                            <span data-i18n="pkg3_duration">Antar / Jemput</span>
+                        </span>
+                        <div class="absolute bottom-3.5 left-4 flex items-center gap-1.5 text-white text-xs font-medium">
+                            <i class="fa-solid fa-star text-amber-400" aria-hidden="true"></i>
+                            <span class="font-bold">4.8</span>
+                            <span class="text-white/80" data-i18n="pkg3_review">(94 Ulasan)</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-semibold text-anjani-ink mb-2 group-hover:text-anjani-dark transition-colors" data-i18n="pkg3_title">Airport Pick Up &amp; Drop Off</h3>
+                            <p class="text-anjani-muted text-sm mb-5 leading-relaxed line-clamp-2" data-i18n="pkg3_desc">Layanan pick up dari Bandara Ngurah Rai atau drop ke bandara yang aman, nyaman, dan tepat waktu.</p>
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#5B4D45] mb-6 border-y border-anjani-peach/30 py-3">
+                                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-user-tie text-anjani-primary" aria-hidden="true"></i> <span data-i18n="fac_driver">Driver Berpengalaman</span></span>
+                                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-car text-anjani-primary" aria-hidden="true"></i> <span data-i18n="fac_transport">Transportasi</span></span>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-xs text-anjani-muted" data-i18n="start_from">Mulai Dari</span>
+                                <span class="font-display text-xl font-semibold text-anjani-dark tabular-nums">Rp 4.950.000<span class="font-sans text-xs font-normal text-anjani-muted">/pax</span></span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-2">
+                                <button type="button" onclick="openPackageModal('airport')" class="col-span-2 py-2.5 px-3 rounded-xl border border-anjani-peach/70 text-anjani-ink hover:bg-anjani-sand text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                    <span data-i18n="btn_detail">Detail</span>
+                                </button>
+                                <a href="#" data-wa-pkg="airport" target="_blank" rel="noopener noreferrer" class="col-span-3 py-2.5 px-3 rounded-xl bg-anjani-primary hover:bg-anjani-dark text-white text-xs font-semibold transition shadow-md shadow-anjani-primary/20 flex items-center justify-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
+                                    <span data-i18n="btn_book">Pesan Sekarang</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Custom Private Itinerary Banner -->
+            <div class="reveal mt-10 rounded-2xl bg-anjani-sand border border-anjani-peach/50 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-anjani-primary/15 text-anjani-dark flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-map" aria-hidden="true"></i>
+                    </div>
                     <div>
-                        <div class="flex items-center gap-1 text-amber-500 text-xs font-semibold mb-2">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                            <span class="text-slate-500 ml-1" data-i18n="pkg1_review">(4.9 / 120 Ulasan)</span>
+                        <h3 class="font-display text-xl font-semibold text-anjani-ink mb-1" data-i18n="custom_title">Ingin Rute Liburan Sendiri?</h3>
+                        <p class="text-sm text-anjani-muted max-w-xl" data-i18n="custom_desc">Atur destinasi impian Anda ke Nusa Penida, Bedugul, Kintamani, hingga Lovina — tim kami bantu susunkan itinerary dan estimasi harga terbaik.</p>
+                    </div>
+                </div>
+                <a href="#" data-wa-pkg="custom" target="_blank" rel="noopener noreferrer" class="shrink-0 w-full md:w-auto bg-anjani-ink hover:bg-anjani-dark text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-md">
+                    <i class="fa-brands fa-whatsapp text-anjani-light text-base" aria-hidden="true"></i>
+                    <span data-i18n="custom_btn">Rancang Itinerary Gratis</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Destination Gallery Mosaic (klik untuk membuka Lightbox) -->
+        <section id="gallery" class="py-20 bg-white border-y border-anjani-peach/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <div class="inline-flex items-center gap-2.5 text-anjani-dark text-xs font-bold uppercase tracking-[0.2em] mb-3">
+                        <span class="w-6 h-px bg-anjani-primary" aria-hidden="true"></span>
+                        <span data-i18n="gal_subtitle">Inspirasi Destinasi</span>
+                        <span class="w-6 h-px bg-anjani-primary" aria-hidden="true"></span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-semibold text-anjani-ink tracking-tight mb-3" data-i18n="gal_title">Pesona Bali &amp; Sekitarnya</h2>
+                    <p class="text-anjani-muted text-sm sm:text-base" data-i18n="gal_desc">Sentuh foto untuk melihat lebih dekat dan langsung konsultasikan rutenya bersama kami.</p>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal">
+                    <button type="button" onclick="openLightbox('tanah-lot')" class="group relative col-span-2 aspect-[16/10] lg:aspect-auto lg:row-span-2 lg:min-h-[380px] rounded-2xl overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-anjani-primary">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Tanah-Lot_Bali_Indonesia_Pura-Tanah-Lot-01.jpg/1280px-Tanah-Lot_Bali_Indonesia_Pura-Tanah-Lot-01.jpg" alt="Pura Tanah Lot di atas batu karang laut, Tabanan, Bali" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-widest text-anjani-light font-semibold" data-i18n="gal1_tag">Tabanan</span>
+                                <h3 class="font-display text-xl sm:text-2xl font-semibold">Tanah Lot Sunset</h3>
+                            </div>
+                            <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-anjani-primary transition">
+                                <i class="fa-solid fa-expand text-xs" aria-hidden="true"></i>
+                            </span>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-2">Ubud Cultural & Nature Escape</h3>
-                        <p class="text-slate-600 text-sm mb-4 line-clamp-2" data-i18n="pkg1_desc">Eksplorasi keindahan terasering Tegalalang, Monkey Forest, workshop seni tradisional, dan relaksasi spa.</p>
-                        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-6 border-y border-slate-100 py-3">
-                            <span><i class="fa-solid fa-person text-anjani-primary mr-1"></i> <span data-i18n="fac_hotel4">Driver Berpengalaman</span></span>
-                            <span><i class="fa-solid fa-car text-anjani-primary mr-1"></i> <span data-i18n="fac_transport">Transportasi</span></span>
+                    </button>
+
+                    <button type="button" onclick="openLightbox('uluwatu')" class="group relative aspect-[4/3] lg:aspect-auto lg:min-h-[180px] rounded-2xl overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-anjani-primary">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Kuta_Bali_Indonesia_Pura-Luhur-Uluwatu-04.jpg/1280px-Kuta_Bali_Indonesia_Pura-Luhur-Uluwatu-04.jpg" alt="Pura Luhur Uluwatu di atas tebing samudra saat matahari terbenam" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                        <div class="absolute bottom-3.5 left-4 right-4 text-white">
+                            <span class="text-[10px] uppercase tracking-widest text-anjani-peach font-semibold" data-i18n="gal2_tag">Bali Selatan</span>
+                            <h3 class="font-display text-base sm:text-lg font-semibold leading-tight">Pura Uluwatu</h3>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openLightbox('nusa-penida')" class="group relative aspect-[4/3] lg:aspect-auto lg:min-h-[180px] rounded-2xl overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-anjani-primary">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kelingking_Beach_%28T-Rex_Bay%29_of_Nusa_Penida%2C_Bali_%282025%29_-_img_07.jpg/1280px-Kelingking_Beach_%28T-Rex_Bay%29_of_Nusa_Penida%2C_Bali_%282025%29_-_img_07.jpg" alt="Tebing Kelingking Beach di Nusa Penida, Bali" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                        <div class="absolute bottom-3.5 left-4 right-4 text-white">
+                            <span class="text-[10px] uppercase tracking-widest text-anjani-peach font-semibold" data-i18n="gal3_tag">Island Hopping</span>
+                            <h3 class="font-display text-base sm:text-lg font-semibold leading-tight">Kelingking Beach</h3>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openLightbox('diamond-beach')" class="group relative col-span-2 aspect-[16/9] lg:aspect-auto lg:min-h-[180px] rounded-2xl overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-anjani-primary">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Diamond_Beach_Nusa_Penida.jpg/1280px-Diamond_Beach_Nusa_Penida.jpg" alt="Pantai pasir putih dan tebing kapur Diamond Beach, Nusa Penida" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                        <div class="absolute bottom-3.5 left-4 right-4 text-white flex items-end justify-between">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-widest text-anjani-peach font-semibold" data-i18n="gal4_tag">Nusa Penida</span>
+                                <h3 class="font-display text-lg sm:text-xl font-semibold">Diamond Beach</h3>
+                            </div>
+                            <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-anjani-primary transition">
+                                <i class="fa-solid fa-expand text-xs" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works + Features Section -->
+        <section id="features" class="py-20 sm:py-24 warm-pattern">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- 3-Step Booking Timeline -->
+                <div class="mb-20 reveal">
+                    <div class="text-center max-w-xl mx-auto mb-12">
+                        <div class="inline-flex items-center gap-2.5 text-anjani-dark text-xs font-bold uppercase tracking-[0.2em] mb-3">
+                            <span class="w-6 h-px bg-anjani-primary" aria-hidden="true"></span>
+                            <span data-i18n="steps_subtitle">Mudah &amp; Cepat</span>
+                            <span class="w-6 h-px bg-anjani-primary" aria-hidden="true"></span>
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-anjani-ink tracking-tight" data-i18n="steps_title">3 Langkah Liburan Nyaman</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+                        <div class="hidden md:block absolute top-8 left-[18%] right-[18%] h-px border-t border-dashed border-anjani-primary/40" aria-hidden="true"></div>
+                        <div class="relative text-center px-4">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-anjani-ink text-anjani-light font-display text-2xl font-semibold flex items-center justify-center shadow-lg shadow-anjani-ink/15 mb-4 relative z-10">01</div>
+                            <h3 class="font-semibold text-anjani-ink mb-1.5" data-i18n="step1_title">Pilih Paket atau Rute</h3>
+                            <p class="text-sm text-anjani-muted" data-i18n="step1_desc">Tentukan paket favorit atau ajukan itinerary custom sesuai waktu liburan Anda.</p>
+                        </div>
+                        <div class="relative text-center px-4">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-anjani-primary text-white font-display text-2xl font-semibold flex items-center justify-center shadow-lg shadow-anjani-primary/25 mb-4 relative z-10">02</div>
+                            <h3 class="font-semibold text-anjani-ink mb-1.5" data-i18n="step2_title">Konfirmasi via WhatsApp</h3>
+                            <p class="text-sm text-anjani-muted" data-i18n="step2_desc">Diskusikan detail penjemputan, jumlah peserta, dan harga transparan tanpa biaya tersembunyi.</p>
+                        </div>
+                        <div class="relative text-center px-4">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-anjani-dark text-white font-display text-2xl font-semibold flex items-center justify-center shadow-lg shadow-anjani-dark/25 mb-4 relative z-10">03</div>
+                            <h3 class="font-semibold text-anjani-ink mb-1.5" data-i18n="step3_title">Nikmati Perjalanan</h3>
+                            <p class="text-sm text-anjani-muted" data-i18n="step3_desc">Driver profesional menjemput tepat waktu dengan armada bersih dan siap memandu Anda.</p>
                         </div>
                     </div>
-                    <div class="flex items-center justify-between gap-2 pt-4 border-t border-slate-100">
-                        <div>
-                            <span class="text-xs text-slate-400 block" data-i18n="start_from">Mulai Dari</span>
-                            <span class="text-lg font-bold text-anjani-primary">Rp 700.000<span class="text-xs font-normal text-slate-500">/pax</span></span>
+                </div>
+
+                <!-- Keunggulan Cards -->
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <div class="inline-flex items-center gap-2.5 text-anjani-dark text-xs font-bold uppercase tracking-[0.2em] mb-3">
+                        <span class="w-6 h-px bg-anjani-primary" aria-hidden="true"></span>
+                        <span data-i18n="feat_subtitle">Mengapa Memilih Kami</span>
+                        <span class="w-6 h-px bg-anjani-primary" aria-hidden="true"></span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-semibold text-anjani-ink tracking-tight mb-3" data-i18n="feat_title">Keunggulan Anjani Tour</h2>
+                    <p class="text-anjani-muted text-sm sm:text-base" data-i18n="feat_desc">Kami berkomitmen memberikan perjalanan yang aman, nyaman, dan berkesan di setiap destinasi.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+                    <div class="p-6 rounded-2xl bg-white border border-anjani-peach/35 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-anjani-primary/45 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-dark flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-car" aria-hidden="true"></i>
                         </div>
-                        <a href="https://wa.me/6281547360113?text=Halo,%20saya%20tertarik%20dengan%20paket%20Ubud%20Cultural%20%26%20Nature%20Escape" target="_blank" rel="noopener noreferrer" class="bg-anjani-primary hover:bg-anjani-dark text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-md shadow-anjani-primary/20 shrink-0" data-i18n="btn_book">
-                            Pesan Sekarang
-                        </a>
+                        <h3 class="font-semibold text-anjani-ink text-lg mb-2" data-i18n="feat1_title">Armada Terawat</h3>
+                        <p class="text-sm text-anjani-muted leading-relaxed" data-i18n="feat1_desc">Kendaraan bersih, full AC, dan rutin diperiksa demi kenyamanan perjalanan Anda.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white border border-anjani-peach/35 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-anjani-primary/45 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-dark flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="font-semibold text-anjani-ink text-lg mb-2" data-i18n="feat2_title">Pemandu Berpengalaman</h3>
+                        <p class="text-sm text-anjani-muted leading-relaxed" data-i18n="feat2_desc">Supir dan pemandu wisata ramah yang menguasai rute lokal serta bahasa asing.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white border border-anjani-peach/35 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-anjani-primary/45 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-dark flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="font-semibold text-anjani-ink text-lg mb-2" data-i18n="feat3_title">Harga Transparan</h3>
+                        <p class="text-sm text-anjani-muted leading-relaxed" data-i18n="feat3_desc">Tanpa biaya tersembunyi, seluruh fasilitas tercantum jelas sejak awal pemesanan.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white border border-anjani-peach/35 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-anjani-primary/45 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-dark flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="font-semibold text-anjani-ink text-lg mb-2" data-i18n="feat4_title">Jadwal Fleksibel</h3>
+                        <p class="text-sm text-anjani-muted leading-relaxed" data-i18n="feat4_desc">Itinerary dapat disesuaikan dengan keinginan, waktu, dan anggaran rombongan Anda.</p>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Card 2 -->
-            <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
-                <div class="relative h-60 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=800&q=80" alt="Adventure Tour" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-slate-900 text-xs font-semibold px-3 py-1.5 rounded-full shadow" data-i18n="pkg2_duration">
-                        8 Jam
-                    </span>
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div class="max-w-xl">
+                    <div class="inline-flex items-center gap-2.5 text-anjani-dark text-xs font-bold uppercase tracking-[0.2em] mb-3">
+                        <span class="w-6 h-px bg-anjani-primary" aria-hidden="true"></span>
+                        <span data-i18n="testi_subtitle">Cerita Pelanggan</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-semibold text-anjani-ink tracking-tight mb-3" data-i18n="testi_title">Kata Mereka Tentang Kami</h2>
+                    <p class="text-anjani-muted text-sm sm:text-base" data-i18n="testi_desc">Kepuasan wisatawan adalah prioritas utama kami di setiap perjalanan.</p>
                 </div>
-                <div class="p-6 flex-1 flex flex-col justify-between">
+                <div class="inline-flex items-center gap-3 bg-white border border-anjani-peach/45 rounded-2xl px-5 py-3 shadow-sm shrink-0">
+                    <span class="font-display text-3xl font-semibold text-anjani-ink tabular-nums">4.9</span>
                     <div>
-                        <div class="flex items-center gap-1 text-amber-500 text-xs font-semibold mb-2">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                            <span class="text-slate-500 ml-1" data-i18n="pkg2_review">(5.0 / 85 Ulasan)</span>
+                        <div class="flex items-center gap-0.5 text-amber-500 text-xs">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-2">Bali Island Adventure & Sunset</h3>
-                        <p class="text-slate-600 text-sm mb-4 line-clamp-2" data-i18n="pkg2_desc">Nikmati petualangan seru rafting di Sungai Ayung, ATV ride, dan menikmati sunset spektakuler di Pura Uluwatu.</p>
-                        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-6 border-y border-slate-100 py-3">
-                            <span><i class="fa-solid fa-person text-anjani-primary mr-1"></i> <span data-i18n="fac_hotel4">Driver Berpengalaman</span></span>
-                            <span><i class="fa-solid fa-car text-anjani-primary mr-1"></i> <span data-i18n="fac_transport">Transportasi</span></span>
-                        </div>
+                        <span class="text-xs text-anjani-muted" data-i18n="testi_avg_label">Skor rata-rata tamu</span>
                     </div>
-                    <div class="flex items-center justify-between gap-2 pt-4 border-t border-slate-100">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+                <blockquote class="bg-white p-7 rounded-2xl border border-anjani-peach/35 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <span class="absolute top-3 right-5 font-display text-7xl text-anjani-peach/35 leading-none select-none" aria-hidden="true">“</span>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-0.5 text-amber-500 text-xs mb-4">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                        </div>
+                        <p class="text-[#3C312B] text-sm sm:text-[15px] mb-7 leading-relaxed" data-i18n="testi1_quote">"Pelayanan sangat ramah dan tepat waktu. Supir sangat mengenal rute terbaik di Ubud sehingga kami terhindar dari macet."</p>
+                    </div>
+                    <footer class="flex items-center gap-3 pt-4 border-t border-anjani-peach/25">
+                        <div class="w-10 h-10 rounded-full bg-anjani-primary text-white font-bold text-sm flex items-center justify-center shrink-0">RP</div>
                         <div>
-                            <span class="text-xs text-slate-400 block" data-i18n="start_from">Mulai Dari</span>
-                            <span class="text-lg font-bold text-anjani-primary">Rp 3.800.000<span class="text-xs font-normal text-slate-500">/pax</span></span>
+                            <cite class="not-italic font-semibold text-anjani-ink text-sm block">Rina Pratama</cite>
+                            <span class="text-xs text-anjani-muted" data-i18n="testi1_role">Wisatawan Jakarta</span>
                         </div>
-                        <a href="https://wa.me/6281547360113?text=Halo,%20saya%20tertarik%20dengan%20paket%20Bali%20Island%20Adventure%20%26%20Sunset" target="_blank" rel="noopener noreferrer" class="bg-anjani-primary hover:bg-anjani-dark text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-md shadow-anjani-primary/20 shrink-0" data-i18n="btn_book">
-                            Pesan Sekarang
-                        </a>
-                    </div>
-                </div>
-            </div>
+                    </footer>
+                </blockquote>
 
-            <!-- Card 3 (Dilengkapi) -->
-            <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
-                <div class="relative h-60 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1668822452548-7d1bf939f437?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Bandara Ngurah Rai" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                </div>
-                <div class="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-1 text-amber-500 text-xs font-semibold mb-2">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
-                            <span class="text-slate-500 ml-1" data-i18n="pkg3_review">(4.8 / 94 Ulasan)</span>
+                <blockquote class="bg-anjani-ink text-white p-7 rounded-2xl shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <span class="absolute top-3 right-5 font-display text-7xl text-anjani-primary/30 leading-none select-none" aria-hidden="true">“</span>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-0.5 text-anjani-light text-xs mb-4">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="pkg3_title">Airport Pick Up & Drop Off</h3>
-                        <p class="text-slate-600 text-sm mb-4 line-clamp-2" data-i18n="pkg3_desc">Layanan pick up dari Bandara Ngurah Rai atau drop ke bandara yang aman, nyaman, dan tepat waktu.</p>
-                        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-6 border-y border-slate-100 py-3">
-                            <span><i class="fa-solid fa-person text-anjani-primary mr-1"></i> <span data-i18n="fac_hotel4">Driver Berpengalaman</span></span>
-                        </div>
+                        <p class="text-white/90 text-sm sm:text-[15px] mb-7 leading-relaxed" data-i18n="testi2_quote">"Mobil sangat bersih dan nyaman untuk perjalanan keluarga besar kami. Anak-anak senang sekali selama liburan di Bali."</p>
                     </div>
-                    <div class="flex items-center justify-between gap-2 pt-4 border-t border-slate-100">
+                    <footer class="flex items-center gap-3 pt-4 border-t border-white/15">
+                        <div class="w-10 h-10 rounded-full bg-anjani-light text-anjani-ink font-bold text-sm flex items-center justify-center shrink-0">BS</div>
                         <div>
-                            <span class="text-xs text-slate-400 block" data-i18n="start_from">Mulai Dari</span>
-                            <span class="text-lg font-bold text-anjani-primary">Rp 4.950.000<span class="text-xs font-normal text-slate-500">/pax</span></span>
+                            <cite class="not-italic font-semibold text-white text-sm block">Budi Santoso</cite>
+                            <span class="text-xs text-white/70" data-i18n="testi2_role">Liburan Keluarga, Surabaya</span>
                         </div>
-                        <a href="https://wa.me/6281547360113?text=Halo,%20saya%20tertarik%20dengan%20layanan%20Airport%20Pick%20Up%20%26%20Drop%20Off" target="_blank" rel="noopener noreferrer" class="bg-anjani-primary hover:bg-anjani-dark text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-md shadow-anjani-primary/20 shrink-0" data-i18n="btn_book">
-                            Pesan Sekarang
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                    </footer>
+                </blockquote>
 
-    <!-- Features Section -->
-    <section id="features" class="py-20 bg-white border-y border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-anjani-primary font-semibold text-sm uppercase tracking-wider" data-i18n="feat_subtitle">Mengapa Memilih Kami</span>
-                <h2 class="text-3xl font-bold text-slate-900 mt-2 mb-4" data-i18n="feat_title">Keunggulan Anjani Tour</h2>
-                <p class="text-slate-600" data-i18n="feat_desc">Kami berkomitmen memberikan perjalanan yang aman, nyaman, dan berkesan di setiap destinasi.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-anjani-peach transition">
-                    <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-primary flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-car"></i>
-                    </div>
-                    <h3 class="font-bold text-slate-900 mb-2" data-i18n="feat1_title">Armada Terawat</h3>
-                    <p class="text-sm text-slate-600" data-i18n="feat1_desc">Kendaraan bersih, full AC, dan rutin diperiksa demi kenyamanan perjalanan Anda.</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-anjani-peach transition">
-                    <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-primary flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-user-tie"></i>
-                    </div>
-                    <h3 class="font-bold text-slate-900 mb-2" data-i18n="feat2_title">Pemandu Berpengalaman</h3>
-                    <p class="text-sm text-slate-600" data-i18n="feat2_desc">Supir dan pemandu wisata ramah yang menguasai rute lokal serta bahasa asing.</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-anjani-peach transition">
-                    <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-primary flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-tag"></i>
-                    </div>
-                    <h3 class="font-bold text-slate-900 mb-2" data-i18n="feat3_title">Harga Transparan</h3>
-                    <p class="text-sm text-slate-600" data-i18n="feat3_desc">Tanpa biaya tersembunyi, seluruh fasilitas tercantum jelas sejak awal pemesanan.</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-anjani-peach transition">
-                    <div class="w-12 h-12 rounded-xl bg-anjani-light text-anjani-primary flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-clock"></i>
-                    </div>
-                    <h3 class="font-bold text-slate-900 mb-2" data-i18n="feat4_title">Jadwal Fleksibel</h3>
-                    <p class="text-sm text-slate-600" data-i18n="feat4_desc">Itinerary dapat disesuaikan dengan keinginan, waktu, dan anggaran rombongan Anda.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-            <span class="text-anjani-primary font-semibold text-sm uppercase tracking-wider" data-i18n="testi_subtitle">Cerita Pelanggan</span>
-            <h2 class="text-3xl font-bold text-slate-900 mt-2 mb-4" data-i18n="testi_title">Kata Mereka Tentang Kami</h2>
-            <p class="text-slate-600" data-i18n="testi_desc">Kepuasan wisatawan adalah prioritas utama kami di setiap perjalanan.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
-                <div class="flex items-center gap-1 text-amber-500 text-xs mb-4">
-                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                </div>
-                <p class="text-slate-600 text-sm mb-6 leading-relaxed" data-i18n="testi1_quote">"Pelayanan sangat ramah dan tepat waktu. Supir sangat mengenal rute terbaik di Ubud sehingga kami terhindar dari macet."</p>
-                <div>
-                    <h4 class="font-bold text-slate-900 text-sm">Rina Pratama</h4>
-                    <p class="text-xs text-slate-500" data-i18n="testi1_role">Wisatawan Jakarta</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
-                <div class="flex items-center gap-1 text-amber-500 text-xs mb-4">
-                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                </div>
-                <p class="text-slate-600 text-sm mb-6 leading-relaxed" data-i18n="testi2_quote">"Mobil sangat bersih dan nyaman untuk perjalanan keluarga besar kami. Anak-anak senang sekali selama liburan di Bali."</p>
-                <div>
-                    <h4 class="font-bold text-slate-900 text-sm">Budi Santoso</h4>
-                    <p class="text-xs text-slate-500" data-i18n="testi2_role">Liburan Keluarga, Surabaya</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
-                <div class="flex items-center gap-1 text-amber-500 text-xs mb-4">
-                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                </div>
-                <p class="text-slate-600 text-sm mb-6 leading-relaxed" data-i18n="testi3_quote">"Komunikasi cepat dan itinerary sangat tertata. Pasti akan memesan lagi dengan Anjani Tour saat kembali ke Bali."</p>
-                <div>
-                    <h4 class="font-bold text-slate-900 text-sm">Kenji Takahashi</h4>
-                    <p class="text-xs text-slate-500" data-i18n="testi3_role">Wisatawan Tokyo</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-gradient-to-br from-anjani-primary to-anjani-dark rounded-3xl p-8 md:p-12 shadow-2xl grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-                <div>
-                    <span class="inline-block bg-white/20 text-white text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-4" data-i18n="contact_subtitle">Hubungi Kami</span>
-                    <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="contact_title">Siap Merencanakan Liburan Impian Anda?</h2>
-                    <p class="text-white/90 mb-8 leading-relaxed" data-i18n="contact_desc">Konsultasikan kebutuhan transportasi dan paket wisata Anda secara gratis bersama tim Anjani Tour And Transport.</p>
-                    <a href="https://wa.me/6281547360113" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-anjani-dark hover:bg-anjani-light font-semibold px-7 py-3.5 rounded-xl shadow-lg transition">
-                        <i class="fa-brands fa-whatsapp text-xl"></i>
-                        <span data-i18n="contact_btn_wa">Chat via WhatsApp</span>
-                    </a>
-                </div>
-
-                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 space-y-5">
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-location-dot"></i>
+                <blockquote class="bg-white p-7 rounded-2xl border border-anjani-peach/35 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <span class="absolute top-3 right-5 font-display text-7xl text-anjani-peach/35 leading-none select-none" aria-hidden="true">“</span>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-0.5 text-amber-500 text-xs mb-4">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
                         </div>
+                        <p class="text-[#3C312B] text-sm sm:text-[15px] mb-7 leading-relaxed" data-i18n="testi3_quote">"Komunikasi cepat dan itinerary sangat tertata. Pasti akan memesan lagi dengan Anjani Tour saat kembali ke Bali."</p>
+                    </div>
+                    <footer class="flex items-center gap-3 pt-4 border-t border-anjani-peach/25">
+                        <div class="w-10 h-10 rounded-full bg-anjani-dark text-white font-bold text-sm flex items-center justify-center shrink-0">KT</div>
                         <div>
-                            <h4 class="font-semibold text-sm" data-i18n="contact_loc_label">Lokasi</h4>
-                            <p class="text-sm text-white/85" data-i18n="contact_loc_val">Bali, Indonesia</p>
+                            <cite class="not-italic font-semibold text-anjani-ink text-sm block">Kenji Takahashi</cite>
+                            <span class="text-xs text-anjani-muted" data-i18n="testi3_role">Wisatawan Tokyo</span>
+                        </div>
+                    </footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- FAQ Section (Native HTML <details>) -->
+        <section id="faq" class="py-20 bg-anjani-sand border-t border-anjani-peach/35">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center gap-2.5 text-anjani-dark text-xs font-bold uppercase tracking-[0.2em] mb-3">
+                        <span class="w-6 h-px bg-anjani-primary" aria-hidden="true"></span>
+                        <span data-i18n="faq_subtitle">Pertanyaan Umum</span>
+                        <span class="w-6 h-px bg-anjani-primary" aria-hidden="true"></span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-semibold text-anjani-ink tracking-tight" data-i18n="faq_title">Yang Sering Ditanyakan</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <details class="faq-item bg-white/80 border border-anjani-peach/40 rounded-2xl px-6 py-4 transition-all" open>
+                        <summary class="flex items-center justify-between gap-4 font-semibold text-anjani-ink text-sm sm:text-base">
+                            <span data-i18n="faq1_q">Apakah semua tour bersifat privat atau digabung dengan tamu lain?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron text-anjani-primary text-xs shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <p class="text-sm text-anjani-muted mt-3 leading-relaxed" data-i18n="faq1_a">Seluruh perjalanan bersama Anjani Tour bersifat privat (tidak digabung), sehingga waktu berangkat, durasi di setiap destinasi, dan tempat makan bisa disesuaikan dengan kenyamanan rombongan Anda.</p>
+                    </details>
+
+                    <details class="faq-item bg-white/80 border border-anjani-peach/40 rounded-2xl px-6 py-4 transition-all">
+                        <summary class="flex items-center justify-between gap-4 font-semibold text-anjani-ink text-sm sm:text-base">
+                            <span data-i18n="faq2_q">Area mana saja yang dilayani untuk penjemputan hotel atau bandara?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron text-anjani-primary text-xs shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <p class="text-sm text-anjani-muted mt-3 leading-relaxed" data-i18n="faq2_a">Kami melayani penjemputan dari Bandara Ngurah Rai, Ubud, Kuta, Seminyak, Canggu, Sanur, Nusa Dua, Jimbaran, Uluwatu, hingga wilayah lain di seluruh Bali berdasarkan konfirmasi sebelumnya.</p>
+                    </details>
+
+                    <details class="faq-item bg-white/80 border border-anjani-peach/40 rounded-2xl px-6 py-4 transition-all">
+                        <summary class="flex items-center justify-between gap-4 font-semibold text-anjani-ink text-sm sm:text-base">
+                            <span data-i18n="faq3_q">Bagaimana cara memesan dan mengubah jadwal perjalanan?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron text-anjani-primary text-xs shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <p class="text-sm text-anjani-muted mt-3 leading-relaxed" data-i18n="faq3_a">Cukup klik tombol WhatsApp atau gunakan formulir perencanaan perjalanan. Perubahan jadwal dapat dikonsultasikan langsung dengan tim kami sebelum hari keberangkatan.</p>
+                    </details>
+
+                    <details class="faq-item bg-white/80 border border-anjani-peach/40 rounded-2xl px-6 py-4 transition-all">
+                        <summary class="flex items-center justify-between gap-4 font-semibold text-anjani-ink text-sm sm:text-base">
+                            <span data-i18n="faq4_q">Apakah tersedia driver yang bisa berbahasa Inggris atau Jepang?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron text-anjani-primary text-xs shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <p class="text-sm text-anjani-muted mt-3 leading-relaxed" data-i18n="faq4_a">Ya, tim driver dan pemandu wisata kami terbiasa melayani tamu domestik maupun mancanegara. Sampaikan preferensi bahasa Anda saat menghubungi kami agar kami pilihkan pemandu yang paling sesuai.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-anjani-ink text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="contact-glow rounded-3xl p-7 sm:p-10 lg:p-14 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+                    <div class="lg:col-span-6">
+                        <span class="inline-block bg-white/20 text-white text-xs font-semibold uppercase tracking-[0.18em] px-3.5 py-1 rounded-full mb-5" data-i18n="contact_subtitle">Hubungi Kami</span>
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.7rem] font-semibold leading-tight mb-4" data-i18n="contact_title">Siap Merencanakan Liburan Impian Anda?</h2>
+                        <p class="text-white/90 mb-8 leading-relaxed max-w-lg" data-i18n="contact_desc">Konsultasikan kebutuhan transportasi dan paket wisata Anda secara gratis bersama tim Anjani Tour And Transport.</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-xs uppercase tracking-wider text-white/80" data-i18n="contact_loc_label">Lokasi</h3>
+                                    <p class="text-white font-medium" data-i18n="contact_loc_val">Bali, Indonesia</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-xs uppercase tracking-wider text-white/80" data-i18n="contact_phone_label">Telepon / WhatsApp</h3>
+                                    <p class="text-white font-medium tabular-nums">+62 815-4736-0113</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-xs uppercase tracking-wider text-white/80">Email</h3>
+                                    <p class="text-white font-medium">info@anjanitour.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-xs uppercase tracking-wider text-white/80" data-i18n="contact_hours_label">Jam Operasional</h3>
+                                    <p class="text-white font-medium" data-i18n="contact_hours_val">Setiap Hari, 24 Jam</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-phone"></i>
+
+                    <!-- Formulir Konsultasi Cepat -> WhatsApp -->
+                    <form id="contact-form" class="lg:col-span-6 bg-white/12 backdrop-blur-md border border-white/25 rounded-2xl p-6 sm:p-7 space-y-4">
+                        <h3 class="font-display text-xl font-semibold text-white" data-i18n="cf_title">Kirim Pesan Cepat</h3>
+                        <div>
+                            <label for="cf-name" class="block text-xs font-semibold text-white/85 mb-1.5" data-i18n="cf_name_label">Nama Anda</label>
+                            <input id="cf-name" type="text" required placeholder="Contoh: Rina Pratama" class="w-full px-4 py-3 rounded-xl bg-white/95 text-anjani-ink placeholder:text-anjani-muted/60 text-sm focus:outline-none focus:ring-2 focus:ring-anjani-light">
                         </div>
                         <div>
-                            <h4 class="font-semibold text-sm" data-i18n="contact_phone_label">Telepon / WhatsApp</h4>
-                            <p class="text-sm text-white/85">+62 812-3456-7890</p>
+                            <label for="cf-msg" class="block text-xs font-semibold text-white/85 mb-1.5" data-i18n="cf_msg_label">Rencana Destinasi / Pertanyaan</label>
+                            <textarea id="cf-msg" rows="3" required placeholder="Contoh: Kami 4 orang ingin tour Ubud tanggal 15 Agustus..." class="w-full px-4 py-3 rounded-xl bg-white/95 text-anjani-ink placeholder:text-anjani-muted/60 text-sm focus:outline-none focus:ring-2 focus:ring-anjani-light resize-none"></textarea>
                         </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-sm">Email</h4>
-                            <p class="text-sm text-white/85">info@anjanitour.com</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-clock"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-sm" data-i18n="contact_hours_label">Jam Operasional</h4>
-                            <p class="text-sm text-white/85" data-i18n="contact_hours_val">Setiap Hari, 24 Jam</p>
-                        </div>
-                    </div>
+                        <button type="submit" class="w-full bg-white text-anjani-dark hover:bg-anjani-light hover:text-anjani-ink font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                            <span data-i18n="contact_btn_wa">Chat via WhatsApp</span>
+                        </button>
+                    </form>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-                <a href="#home" class="flex items-center gap-2 mb-4">
-                    <div class="w-9 h-9 rounded-xl bg-anjani-primary flex items-center justify-center text-white font-bold">
-                        <i class="fa-solid fa-compass"></i>
+    <footer class="bg-[#15100E] text-[#A89A90] py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+            <div class="md:col-span-5">
+                <a href="#home" class="flex items-center gap-2.5 mb-4">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-anjani-primary to-anjani-dark flex items-center justify-center text-white font-bold">
+                        <i class="fa-solid fa-compass" aria-hidden="true"></i>
                     </div>
-                    <span class="text-lg font-bold tracking-tight text-white">Anjani<span class="text-anjani-primary">Tour</span></span>
+                    <span class="font-display text-lg font-semibold tracking-tight text-white">Anjani<span class="text-anjani-primary">Tour</span></span>
                 </a>
-                <p class="text-sm leading-relaxed" data-i18n="footer_desc">Agen tour dan layanan transportasi terpercaya untuk menjelajahi pesona Bali dan Lombok dengan nyaman.</p>
+                <p class="text-sm leading-relaxed max-w-sm" data-i18n="footer_desc">Agen tour dan layanan transportasi terpercaya untuk menjelajahi pesona Pulau Bali dengan nyaman.</p>
             </div>
-            <div>
-                <h4 class="text-white font-semibold mb-4" data-i18n="footer_nav_title">Navigasi</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="#home" class="hover:text-anjani-primary transition" data-i18n="nav_home">Beranda</a></li>
-                    <li><a href="#packages" class="hover:text-anjani-primary transition" data-i18n="nav_packages">Paket Tour</a></li>
-                    <li><a href="#features" class="hover:text-anjani-primary transition" data-i18n="nav_features">Keunggulan</a></li>
-                    <li><a href="#testimonials" class="hover:text-anjani-primary transition" data-i18n="nav_testimonials">Testimoni</a></li>
+            <div class="md:col-span-3">
+                <h4 class="text-white font-semibold text-sm mb-4" data-i18n="footer_nav_title">Navigasi</h4>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a href="#home" class="hover:text-anjani-peach transition" data-i18n="nav_home">Beranda</a></li>
+                    <li><a href="#packages" class="hover:text-anjani-peach transition" data-i18n="nav_packages">Paket Tour</a></li>
+                    <li><a href="#gallery" class="hover:text-anjani-peach transition" data-i18n="nav_gallery">Destinasi</a></li>
+                    <li><a href="#features" class="hover:text-anjani-peach transition" data-i18n="nav_features">Keunggulan</a></li>
+                    <li><a href="#testimonials" class="hover:text-anjani-peach transition" data-i18n="nav_testimonials">Testimoni</a></li>
                 </ul>
             </div>
-            <div>
-                <h4 class="text-white font-semibold mb-4" data-i18n="footer_contact_title">Kontak Cepat</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><i class="fa-brands fa-whatsapp text-anjani-primary mr-2"></i>+62 812-3456-7890</li>
-                    <li><i class="fa-solid fa-envelope text-anjani-primary mr-2"></i>info@anjanitour.com</li>
-                    <li><i class="fa-solid fa-location-dot text-anjani-primary mr-2"></i><span data-i18n="contact_loc_val">Bali, Indonesia</span></li>
+            <div class="md:col-span-4">
+                <h4 class="text-white font-semibold text-sm mb-4" data-i18n="footer_contact_title">Kontak Cepat</h4>
+                <ul class="space-y-2.5 text-sm">
+                    <li>
+                        <a href="https://wa.me/6281547360113" target="_blank" rel="noopener noreferrer" data-wa-generic class="hover:text-anjani-peach transition inline-flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-anjani-primary" aria-hidden="true"></i>
+                            <span class="tabular-nums">+62 815-4736-0113</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:info@anjanitour.com" class="hover:text-anjani-peach transition inline-flex items-center gap-2">
+                            <i class="fa-solid fa-envelope text-anjani-primary" aria-hidden="true"></i>
+                            info@anjanitour.com
+                        </a>
+                    </li>
+                    <li class="inline-flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-anjani-primary" aria-hidden="true"></i>
+                        <span data-i18n="contact_loc_val">Bali, Indonesia</span>
+                    </li>
                 </ul>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
-            &copy; 2026 Anjani Tour And Transport. <span data-i18n="footer_rights">Hak cipta dilindungi.</span>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 sm:pr-20 lg:pr-24 mt-12 pt-6 pb-14 sm:pb-0 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#85776E]">
+            <p>&copy; 2026 Anjani Tour And Transport. <span data-i18n="footer_rights">Hak cipta dilindungi.</span></p>
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="changeLanguage('id')" class="hover:text-anjani-peach transition">Indonesia</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" onclick="changeLanguage('en')" class="hover:text-anjani-peach transition">English</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" onclick="changeLanguage('ja')" class="hover:text-anjani-peach transition">日本語</button>
+            </div>
         </div>
     </footer>
 
-    <!-- Script Menu Mobile & Multi-Bahasa -->
+    <!-- Floating WhatsApp Quick Chat Button -->
+    <a href="https://wa.me/6281547360113" target="_blank" rel="noopener noreferrer" data-wa-generic class="wa-fab fixed bottom-5 right-5 z-40 bg-[#1FA855] hover:bg-[#198E47] text-white h-14 px-4 rounded-full shadow-[0_12px_28px_-6px_rgba(31,168,85,0.55)] flex items-center justify-center transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1FA855]/40" aria-label="Chat via WhatsApp">
+        <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
+        <span class="wa-fab-label font-semibold text-sm" data-i18n="fab_label">Tanya Kami</span>
+    </a>
+
+    <!-- Native Modal Dialog: Detail Paket & Kalkulator Pemesanan -->
+    <dialog id="package-dialog" closedby="any" aria-labelledby="modal-pkg-title">
+        <div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto border border-anjani-peach/40">
+            <div class="relative h-44 sm:h-48 bg-anjani-ink">
+                <img id="modal-pkg-img" src="" alt="" class="w-full h-full object-cover opacity-90">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1A120E]/85 via-transparent to-black/20"></div>
+                <button type="button" onclick="closeTopLayer(document.getElementById('package-dialog'))" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/95 hover:bg-anjani-light text-anjani-ink flex items-center justify-center shadow-lg transition focus:outline-none focus-visible:ring-2 focus-visible:ring-anjani-primary" aria-label="Tutup dialog">
+                    <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
+                </button>
+                <div class="absolute bottom-3.5 left-5 right-5 text-white">
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span id="modal-pkg-duration" class="bg-anjani-light text-anjani-ink text-[11px] font-bold px-2.5 py-0.5 rounded-full"></span>
+                        <span id="modal-pkg-rating" class="text-xs font-medium text-white/90"></span>
+                    </div>
+                    <h1 id="modal-pkg-title" class="font-display text-xl sm:text-2xl font-semibold leading-tight"></h1>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <p id="modal-pkg-desc" class="text-sm text-anjani-muted leading-relaxed"></p>
+
+                <!-- Highlight Rute / Itinerary -->
+                <div class="bg-anjani-cream border border-anjani-peach/35 rounded-2xl p-4">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-anjani-dark mb-2.5" data-i18n="modal_itinerary_title">Highlight Perjalanan</h2>
+                    <ul id="modal-pkg-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-[#3B312B]"></ul>
+                </div>
+
+                <!-- Pilihan Tanggal & Jumlah Peserta -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="modal-date" class="block text-xs font-bold uppercase tracking-wider text-anjani-muted mb-1" data-i18n="qp_date_label">Tanggal Rencana</label>
+                        <input id="modal-date" type="date" class="w-full h-10 px-3.5 rounded-xl bg-anjani-cream border border-anjani-peach/50 text-sm text-anjani-ink focus:outline-none focus:ring-2 focus:ring-anjani-primary/40">
+                    </div>
+                    <div>
+                        <label for="modal-guests" class="block text-xs font-bold uppercase tracking-wider text-anjani-muted mb-1" data-i18n="qp_guests_label">Jumlah Peserta</label>
+                        <div class="flex items-center h-10 rounded-xl bg-anjani-cream border border-anjani-peach/50 overflow-hidden">
+                            <button type="button" onclick="adjustModalGuests(-1)" class="w-10 h-full hover:bg-anjani-sand text-anjani-ink font-bold transition" aria-label="Kurangi peserta">−</button>
+                            <input id="modal-guests" type="number" min="1" max="30" value="2" class="w-full text-center bg-transparent text-sm font-bold text-anjani-ink focus:outline-none tabular-nums" aria-label="Jumlah peserta">
+                            <button type="button" onclick="adjustModalGuests(1)" class="w-10 h-full hover:bg-anjani-sand text-anjani-ink font-bold transition" aria-label="Tambah peserta">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estimasi Harga & CTA -->
+                <div class="pt-3.5 border-t border-anjani-peach/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs text-anjani-muted block" data-i18n="modal_est_label">Estimasi Total (per pax × peserta)</span>
+                        <span id="modal-total-price" class="font-display text-2xl font-semibold text-anjani-dark tabular-nums"></span>
+                    </div>
+                    <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-anjani-primary hover:bg-anjani-dark text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-anjani-primary/25 transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+                        <span data-i18n="modal_book_wa">Pesan via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native Modal Dialog: Lightbox Galeri -->
+    <dialog id="lightbox-dialog" closedby="any" aria-labelledby="lb-title">
+        <div class="bg-[#1A120E] rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+            <div class="relative aspect-[16/10] sm:aspect-[16/9] bg-black">
+                <img id="lb-img" src="" alt="" class="w-full h-full object-cover">
+                <button type="button" onclick="closeTopLayer(document.getElementById('lightbox-dialog'))" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 hover:bg-anjani-light text-anjani-ink flex items-center justify-center shadow-lg transition" aria-label="Tutup pratinjau foto">
+                    <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-white">
+                <div>
+                    <span id="lb-tag" class="text-[11px] uppercase tracking-widest text-anjani-light font-semibold"></span>
+                    <h1 id="lb-title" class="font-display text-xl sm:text-2xl font-semibold"></h1>
+                    <p id="lb-desc" class="text-sm text-white/75 mt-1"></p>
+                </div>
+                <a id="lb-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-anjani-primary hover:bg-anjani-dark text-white text-sm font-semibold px-5 py-3 rounded-xl transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+                    <span data-i18n="lb_btn">Tanya Rute Ini</span>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
     <script>
-        const translations = {
-            id: {
-                nav_home: "Beranda",
-                nav_packages: "Paket Tour",
-                nav_features: "Keunggulan",
-                nav_testimonials: "Testimoni",
-                nav_contact: "Kontak",
-                btn_contact: "Hubungi Kami",
-                hero_badge: "Pengalaman Liburan Terbaik 2026",
-                hero_title: "Jelajahi Keindahan Destinasi Bersama Anjani Tour",
-                hero_desc: "Nikmati perjalanan wisata eksklusif yang dirancang khusus untuk kenyamanan Anda. Mulai dari budaya lokal yang autentik hingga pemandangan alam memukau.",
-                btn_view_packages: "Lihat Paket Tour",
-                btn_ask_consultant: "Tanya Konsultan",
-                info1_title: "Destinasi Pilihan",
-                info1_desc: "Ubud, Bali, Lombok & Sekitarnya",
-                info2_title: "100% Terpercaya",
-                info2_desc: "Legalitas resmi & pemandu profesional",
-                info3_title: "Layanan 24/7",
-                info3_desc: "Siap membantu perencanaan liburan",
-                pkg_section_subtitle: "Paket Unggulan",
-                pkg_section_title: "Pilihan Tour Populer",
-                pkg_section_desc: "Temukan paket perjalanan terbaik yang sudah dikurasi khusus untuk memberikan pengalaman tak terlupakan.",
-                pkg1_duration: "8 Jam",
-                pkg1_review: "(4.9 / 120 Ulasan)",
-                pkg1_desc: "Eksplorasi keindahan terasering Tegalalang, Monkey Forest, workshop seni tradisional, dan relaksasi spa.",
-                pkg2_duration: "8 Jam",
-                pkg2_review: "(5.0 / 85 Ulasan)",
-                pkg2_desc: "Nikmati petualangan seru rafting di Sungai Ayung, ATV ride, dan menikmati sunset spektakuler di Pura Uluwatu.",
-                pkg3_title: "Airport Pick Up & Drop Off",
-                pkg3_review: "(4.8 / 94 Ulasan)",
-                pkg3_desc: "Layanan pick up dari Bandara Ngurah Rai atau drop ke bandara yang aman, nyaman, dan tepat waktu.",
-                fac_hotel4: "Driver Berpengalaman",
-                fac_transport: "Transportasi",
-                start_from: "Mulai Dari",
-                btn_book: "Pesan Sekarang",
-                feat_subtitle: "Mengapa Memilih Kami",
-                feat_title: "Keunggulan Anjani Tour",
-                feat_desc: "Kami berkomitmen memberikan perjalanan yang aman, nyaman, dan berkesan di setiap destinasi.",
-                feat1_title: "Armada Terawat",
-                feat1_desc: "Kendaraan bersih, full AC, dan rutin diperiksa demi kenyamanan perjalanan Anda.",
-                feat2_title: "Pemandu Berpengalaman",
-                feat2_desc: "Supir dan pemandu wisata ramah yang menguasai rute lokal serta bahasa asing.",
-                feat3_title: "Harga Transparan",
-                feat3_desc: "Tanpa biaya tersembunyi, seluruh fasilitas tercantum jelas sejak awal pemesanan.",
-                feat4_title: "Jadwal Fleksibel",
-                feat4_desc: "Itinerary dapat disesuaikan dengan keinginan, waktu, dan anggaran rombongan Anda.",
-                testi_subtitle: "Cerita Pelanggan",
-                testi_title: "Kata Mereka Tentang Kami",
-                testi_desc: "Kepuasan wisatawan adalah prioritas utama kami di setiap perjalanan.",
-                testi1_quote: "\"Pelayanan sangat ramah dan tepat waktu. Supir sangat mengenal rute terbaik di Ubud sehingga kami terhindar dari macet.\"",
-                testi1_role: "Wisatawan Jakarta",
-                testi2_quote: "\"Mobil sangat bersih dan nyaman untuk perjalanan keluarga besar kami. Anak-anak senang sekali selama liburan di Bali.\"",
-                testi2_role: "Liburan Keluarga, Surabaya",
-                testi3_quote: "\"Komunikasi cepat dan itinerary sangat tertata. Pasti akan memesan lagi dengan Anjani Tour saat kembali ke Bali.\"",
-                testi3_role: "Wisatawan Tokyo",
-                contact_subtitle: "Hubungi Kami",
-                contact_title: "Siap Merencanakan Liburan Impian Anda?",
-                contact_desc: "Konsultasikan kebutuhan transportasi dan paket wisata Anda secara gratis bersama tim Anjani Tour And Transport.",
-                contact_btn_wa: "Chat via WhatsApp",
-                contact_loc_label: "Lokasi",
-                contact_loc_val: "Bali, Indonesia",
-                contact_phone_label: "Telepon / WhatsApp",
-                contact_hours_label: "Jam Operasional",
-                contact_hours_val: "Setiap Hari, 24 Jam",
-                footer_desc: "Agen tour dan layanan transportasi terpercaya untuk menjelajahi pesona Bali dan Lombok dengan nyaman.",
-                footer_nav_title: "Navigasi",
-                footer_contact_title: "Kontak Cepat",
-                footer_rights: "Hak cipta dilindungi."
+        const WA_NUMBER = '6281547360113';
+        let currentLang = 'id';
+        let activeModalPkgId = 'ubud';
+
+        // Data paket (harga & ulasan tetap sesuai data asli)
+        const packagesData = {
+            ubud: {
+                price: 700000,
+                rating: '4.9',
+                img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Tegallalang_Rice_Terraces_Bali.jpg/1280px-Tegallalang_Rice_Terraces_Bali.jpg',
+                titleKey: 'pkg1_title',
+                descKey: 'pkg1_desc',
+                durationKey: 'pkg1_duration',
+                reviewKey: 'pkg1_review',
+                highlights: {
+                    id: ['Terasering sawah ikonik Tegalalang', 'Jalan santai di Sacred Monkey Forest Ubud', 'Kunjungan workshop seni & kerajinan lokal Bali', 'Opsi relaksasi spa tradisional di akhir perjalanan'],
+                    en: ['Iconic Tegalalang rice terrace views', 'Leisure stroll through Sacred Monkey Forest Ubud', 'Local Balinese art & craft workshop visit', 'Optional traditional spa relaxation stop'],
+                    ja: ['テガラランの絶景ライステラス散策', 'ウブド・モンキーフォレスト訪問', '伝統工芸・アートワークショップ体験', 'ご希望に応じてスパ立ち寄りも可能']
+                }
             },
-            en: {
-                nav_home: "Home",
-                nav_packages: "Tour Packages",
-                nav_features: "Why Us",
-                nav_testimonials: "Testimonials",
-                nav_contact: "Contact",
-                btn_contact: "Contact Us",
-                hero_badge: "Best Holiday Experience 2026",
-                hero_title: "Explore Stunning Destinations with Anjani Tour",
-                hero_desc: "Enjoy exclusive travel experiences tailored for your comfort. From authentic local culture to breathtaking natural landscapes.",
-                btn_view_packages: "View Packages",
-                btn_ask_consultant: "Ask Consultant",
-                info1_title: "Top Destinations",
-                info1_desc: "Ubud, Bali, Lombok & Beyond",
-                info2_title: "100% Trusted",
-                info2_desc: "Licensed agency & professional guides",
-                info3_title: "24/7 Support",
-                info3_desc: "Ready to help plan your getaway",
-                pkg_section_subtitle: "Featured Packages",
-                pkg_section_title: "Popular Tour Choices",
-                pkg_section_desc: "Discover curated itineraries designed to give you an unforgettable travel experience.",
-                pkg1_duration: "8 Hours",
-                pkg1_review: "(4.9 / 120 Reviews)",
-                pkg1_desc: "Explore Tegalalang rice terraces, Monkey Forest, traditional art workshops, and a relaxing spa.",
-                pkg2_duration: "8 Hours",
-                pkg2_review: "(5.0 / 85 Reviews)",
-                pkg2_desc: "Enjoy thrilling Ayung River rafting, ATV rides, and a spectacular sunset at Uluwatu Temple.",
-                pkg3_title: "Airport Pick Up & Drop Off",
-                pkg3_review: "(4.8 / 94 Reviews)",
-                pkg3_desc: "Safe, comfortable, and punctual pick-up from Ngurah Rai Airport or drop-off to the airport.",
-                fac_hotel4: "Experienced Driver",
-                fac_transport: "Transport",
-                start_from: "Starting From",
-                btn_book: "Book Now",
-                feat_subtitle: "Why Choose Us",
-                feat_title: "The Anjani Tour Advantage",
-                feat_desc: "We are committed to delivering safe, comfortable, and memorable journeys at every destination.",
-                feat1_title: "Well-Maintained Fleet",
-                feat1_desc: "Clean, fully air-conditioned vehicles inspected regularly for your comfort.",
-                feat2_title: "Experienced Guides",
-                feat2_desc: "Friendly drivers and tour guides who know local routes and speak foreign languages.",
-                feat3_title: "Transparent Pricing",
-                feat3_desc: "No hidden fees—every facility is clearly listed right from booking.",
-                feat4_title: "Flexible Schedule",
-                feat4_desc: "Itineraries can be customized to match your group's pace, timing, and budget.",
-                testi_subtitle: "Guest Stories",
-                testi_title: "What Our Guests Say",
-                testi_desc: "Traveler satisfaction is our top priority on every trip.",
-                testi1_quote: "\"Very friendly and punctual service. Our driver knew the best routes in Ubud so we skipped traffic.\"",
-                testi1_role: "Traveler from Jakarta",
-                testi2_quote: "\"The car was spotless and comfortable for our big family. The kids had an amazing time in Bali.\"",
-                testi2_role: "Family Trip, Surabaya",
-                testi3_quote: "\"Fast communication and a well-organized itinerary. We will definitely book Anjani Tour again.\"",
-                testi3_role: "Traveler from Tokyo",
-                contact_subtitle: "Get in Touch",
-                contact_title: "Ready to Plan Your Dream Holiday?",
-                contact_desc: "Consult your transport and tour package needs for free with the Anjani Tour And Transport team.",
-                contact_btn_wa: "Chat on WhatsApp",
-                contact_loc_label: "Location",
-                contact_loc_val: "Bali, Indonesia",
-                contact_phone_label: "Phone / WhatsApp",
-                contact_hours_label: "Operating Hours",
-                contact_hours_val: "Every Day, 24 Hours",
-                footer_desc: "A trusted tour agency and transport service to explore the beauty of Bali and Lombok comfortably.",
-                footer_nav_title: "Navigation",
-                footer_contact_title: "Quick Contact",
-                footer_rights: "All rights reserved."
+            adventure: {
+                price: 3800000,
+                rating: '5.0',
+                img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Ayung_River_Rafting_1%2C_Bali.jpg/1280px-Ayung_River_Rafting_1%2C_Bali.jpg',
+                titleKey: 'pkg2_title',
+                descKey: 'pkg2_desc',
+                durationKey: 'pkg2_duration',
+                reviewKey: 'pkg2_review',
+                highlights: {
+                    id: ['Rafting seru menyusuri Sungai Ayung', 'Petualangan ATV ride di jalur pedesaan Bali', 'Perjalanan nyaman menuju tebing Pura Uluwatu', 'Momen sunset spektakuler di tepi Samudra Hindia'],
+                    en: ['Thrilling rafting along the Ayung River', 'ATV ride adventure through scenic Balinese countryside', 'Comfortable drive to the cliffside Uluwatu Temple', 'Spectacular Indian Ocean sunset viewpoint'],
+                    ja: ['アユン川での爽快ラフティング', '緑あふれる田園を走るATVライド体験', '断崖のウルワツ寺院へ快適送迎', 'インド洋に沈む圧巻のサンセット鑑賞']
+                }
             },
-            ja: {
-                nav_home: "ホーム",
-                nav_packages: "ツアー一覧",
-                nav_features: "選ばれる理由",
-                nav_testimonials: "お客様の声",
-                nav_contact: "お問い合わせ",
-                btn_contact: "お問い合わせ",
-                hero_badge: "2026年 最高の旅行体験",
-                hero_title: "アンジャニツアーで美しい目的地を巡ろう",
-                hero_desc: "快適さを追求した特別な旅行プランをご提供します。本場の文化体験から絶景まで幅広くお楽しみいただけます。",
-                btn_view_packages: "ツアーを見る",
-                btn_ask_consultant: "相談する",
-                info1_title: "人気の目的地",
-                info1_desc: "ウブド・バリ島・ロンボク島ほか",
-                info2_title: "100% 信頼の実績",
-                info2_desc: "正規ライセンス＆プロガイド",
-                info3_title: "24時間サポート",
-                info3_desc: "旅行計画をいつでもサポート",
-                pkg_section_subtitle: "おすすめプラン",
-                pkg_section_title: "人気のツアープラン",
-                pkg_section_desc: "忘れられない思い出を作るために厳選されたツアープランをご紹介します。",
-                pkg1_duration: "8時間",
-                pkg1_review: "(4.9 / 120件のレビュー)",
-                pkg1_desc: "テガラランのライステラス、モンキーフォレスト、伝統工芸体験、スパを巡る癒やしの旅。",
-                pkg2_duration: "8時間",
-                pkg2_review: "(5.0 / 85件のレビュー)",
-                pkg2_desc: "アユン川のラフティング、ATVライド、ウルワツ寺院の絶景サンセットを満喫。",
-                pkg3_title: "空港ピックアップ＆ドロップオフ",
-                pkg3_review: "(4.8 / 94件のレビュー)",
-                pkg3_desc: "ングラ・ライ国際空港からのお迎え、または空港へのお送りを安全・快適・時間通りにご提供します。",
-                fac_hotel4: "経験豊富なドライバー",
-                fac_transport: "送迎付き",
-                start_from: "料金目安",
-                btn_book: "今すぐ予約",
-                feat_subtitle: "選ばれる理由",
-                feat_title: "アンジャニツアーの強み",
-                feat_desc: "安全で快適、そして心に残る旅をお届けします。",
-                feat1_title: "清潔な専用車",
-                feat1_desc: "エアコン完備で定期点検済みの車両を快適な状態でお届けします。",
-                feat2_title: "経験豊富なガイド",
-                feat2_desc: "現地の道に詳しく、外国語にも対応した親切なドライバーが同行します。",
-                feat3_title: "明朗会計",
-                feat3_desc: "隠れた追加料金はなく、含まれるサービス内容を事前にお知らせします。",
-                feat4_title: "柔軟なスケジュール",
-                feat4_desc: "ご希望やご予算に合わせて行程を自由にカスタマイズできます。",
-                testi_subtitle: "お客様の声",
-                testi_title: "ご利用いただいた方の感想",
-                testi_desc: "お客様の満足を第一にサポートしています。",
-                testi1_quote: "「とても親切で時間通りの対応でした。ウブドの抜け道をよく知っていて快適でした。」",
-                testi1_role: "ジャカルタからの旅行者",
-                testi2_quote: "「車がとても清潔で家族全員快適に過ごせました。子どもたちも大喜びでした。」",
-                testi2_role: "ご家族旅行（スラバヤ）",
-                testi3_quote: "「連絡が早く行程も丁寧でした。次回のバリ旅行でもぜひお願いしたいです。」",
-                testi3_role: "東京からの旅行者",
-                contact_subtitle: "お問い合わせ",
-                contact_title: "理想のバリ旅行を計画しませんか？",
-                contact_desc: "送迎やツアープランのご相談は無料で承っております。お気軽にお問い合わせください。",
-                contact_btn_wa: "WhatsAppで相談",
-                contact_loc_label: "所在地",
-                contact_loc_val: "バリ島、インドネシア",
-                contact_phone_label: "電話 / WhatsApp",
-                contact_hours_label: "営業時間",
-                contact_hours_val: "年中無休・24時間",
-                footer_desc: "バリ島とロンボク島の魅力を快適にご案内するツアー・送迎サービスです。",
-                footer_nav_title: "ナビゲーション",
-                footer_contact_title: "お問い合わせ",
-                footer_rights: "All rights reserved."
+            airport: {
+                price: 4950000,
+                rating: '4.8',
+                img: 'https://images.unsplash.com/photo-1668822452548-7d1bf939f437?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                titleKey: 'pkg3_title',
+                descKey: 'pkg3_desc',
+                durationKey: 'pkg3_duration',
+                reviewKey: 'pkg3_review',
+                highlights: {
+                    id: ['Penjemputan tepat waktu di Bandara I Gusti Ngurah Rai', 'Driver ramah membantu koper & arah menuju hotel', 'Kendaraan bersih, full AC, dan nyaman untuk keluarga', 'Tersedia layanan 24 jam sesuai jadwal penerbangan'],
+                    en: ['Punctual pick-up at I Gusti Ngurah Rai Airport', 'Friendly driver assistance with luggage & hotel drop-off', 'Clean, fully air-conditioned vehicle for families & groups', 'Available 24/7 matched to your flight schedule'],
+                    ja: ['ングラ・ライ国際空港での時間通りのお迎え', 'お荷物サポート＆ホテルまで安心の直接送迎', 'ご家族にも快適な清潔・エアコン完備の専用車', 'フライト時間に合わせた24時間対応']
+                }
             }
         };
 
-        let langTimer;
+        const galleryData = {
+            'tanah-lot': {
+                img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Tanah-Lot_Bali_Indonesia_Pura-Tanah-Lot-01.jpg/1280px-Tanah-Lot_Bali_Indonesia_Pura-Tanah-Lot-01.jpg',
+                title: 'Tanah Lot Sunset',
+                tagKey: 'gal1_tag',
+                desc: {
+                    id: 'Pura laut ikonik di atas batu karang yang menawan menjelang matahari terbenam.',
+                    en: 'An iconic sea temple perched on a coastal rock formation, glowing at sunset.',
+                    ja: '夕陽に照らされる海上の岩場に佇むバリ島象徴の寺院。'
+                }
+            },
+            'uluwatu': {
+                img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Kuta_Bali_Indonesia_Pura-Luhur-Uluwatu-04.jpg/1280px-Kuta_Bali_Indonesia_Pura-Luhur-Uluwatu-04.jpg',
+                title: 'Pura Uluwatu',
+                tagKey: 'gal2_tag',
+                desc: {
+                    id: 'Tebing dramatis setinggi 70 meter dengan panorama Samudra Hindia dan sunset memukau.',
+                    en: 'Dramatic 70-meter cliffs overlooking the Indian Ocean and golden sunsets.',
+                    ja: '高さ約70mの断崖からインド洋を一望する絶景スポット。'
+                }
+            },
+            'nusa-penida': {
+                img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kelingking_Beach_%28T-Rex_Bay%29_of_Nusa_Penida%2C_Bali_%282025%29_-_img_07.jpg/1280px-Kelingking_Beach_%28T-Rex_Bay%29_of_Nusa_Penida%2C_Bali_%282025%29_-_img_07.jpg',
+                title: 'Kelingking Beach',
+                tagKey: 'gal3_tag',
+                desc: {
+                    id: 'Tebing kapur megah dan air laut biru jernih untuk petualangan island hopping tak terlupakan.',
+                    en: 'Towering limestone cliffs and turquoise waters for an unforgettable island-hopping day.',
+                    ja: '壮大な石灰岩の崖と透き通る海が魅力の離島トリップ。'
+                }
+            },
+            'diamond-beach': {
+                img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Diamond_Beach_Nusa_Penida.jpg/1280px-Diamond_Beach_Nusa_Penida.jpg',
+                title: 'Diamond Beach',
+                tagKey: 'gal4_tag',
+                desc: {
+                    id: 'Pantai pasir putih berlatar tebing kapur dan laut biru toska di sisi timur Nusa Penida.',
+                    en: 'White-sand cove framed by limestone cliffs and turquoise water on eastern Nusa Penida.',
+                    ja: 'ヌサペニダ東海岸に広がる白い砂浜とターコイズブルーの絶景ビーチ。'
+                }
+            }
+        };
 
+        const translations = {
+            id: {
+                nav_home: 'Beranda',
+                nav_packages: 'Paket Tour',
+                nav_gallery: 'Destinasi',
+                nav_features: 'Keunggulan',
+                nav_testimonials: 'Testimoni',
+                nav_faq: 'FAQ',
+                btn_contact: 'Hubungi Kami',
+                hero_badge: 'Pengalaman Liburan Terbaik 2026',
+                hero_title: 'Jelajahi Keindahan Destinasi Bersama Anjani Tour',
+                hero_desc: 'Nikmati perjalanan wisata eksklusif yang dirancang khusus untuk kenyamanan Anda. Mulai dari budaya lokal yang autentik hingga pemandangan alam memukau.',
+                btn_view_packages: 'Lihat Paket Tour',
+                btn_ask_consultant: 'Tanya Konsultan',
+                stat_rating: '299+ Ulasan Puas',
+                stat_support_title: 'Respon Cepat',
+                stat_support_desc: 'Siap jemput & konsultasi kapan saja',
+                stat_private_title: 'Private Tour',
+                stat_private_desc: 'Jadwal fleksibel tanpa digabung',
+                qp_pkg_label: 'Pilih Paket / Layanan',
+                qp_opt_custom: 'Custom Private Tour (Bali)',
+                qp_date_label: 'Tanggal Rencana',
+                qp_guests_label: 'Peserta',
+                qp_btn: 'Cek Jadwal & Harga',
+                pkg_section_subtitle: 'Paket Unggulan',
+                pkg_section_title: 'Pilihan Tour Populer',
+                pkg_section_desc: 'Temukan paket perjalanan terbaik yang sudah dikurasi khusus untuk memberikan pengalaman tak terlupakan.',
+                filter_all: 'Semua',
+                filter_culture: 'Budaya & Alam',
+                filter_adventure: 'Petualangan',
+                filter_transfer: 'Transportasi',
+                pkg1_badge: 'Terlaris',
+                pkg1_duration: '8 Jam',
+                pkg1_review: '(120 Ulasan)',
+                pkg1_title: 'Ubud Cultural & Nature Escape',
+                pkg1_desc: 'Eksplorasi keindahan terasering Tegalalang, Monkey Forest, workshop seni tradisional, dan relaksasi spa.',
+                pkg2_badge: 'Favorit',
+                pkg2_duration: '8 Jam',
+                pkg2_review: '(85 Ulasan)',
+                pkg2_title: 'Bali Island Adventure & Sunset',
+                pkg2_desc: 'Nikmati petualangan seru rafting di Sungai Ayung, ATV ride, dan menikmati sunset spektakuler di Pura Uluwatu.',
+                pkg3_badge: '24 Jam',
+                pkg3_duration: 'Antar / Jemput',
+                pkg3_review: '(94 Ulasan)',
+                pkg3_title: 'Airport Pick Up & Drop Off',
+                pkg3_desc: 'Layanan pick up dari Bandara Ngurah Rai atau drop ke bandara yang aman, nyaman, dan tepat waktu.',
+                fac_driver: 'Driver Berpengalaman',
+                fac_transport: 'Transportasi',
+                start_from: 'Mulai Dari',
+                btn_detail: 'Detail',
+                btn_book: 'Pesan Sekarang',
+                custom_title: 'Ingin Rute Liburan Sendiri?',
+                custom_desc: 'Atur destinasi impian Anda ke Nusa Penida, Bedugul, Kintamani, hingga Lovina — tim kami bantu susunkan itinerary dan estimasi harga terbaik.',
+                custom_btn: 'Rancang Itinerary Gratis',
+                gal_subtitle: 'Inspirasi Destinasi',
+                gal_title: 'Pesona Bali & Sekitarnya',
+                gal_desc: 'Sentuh foto untuk melihat lebih dekat dan langsung konsultasikan rutenya bersama kami.',
+                gal1_tag: 'Tabanan',
+                gal2_tag: 'Bali Selatan',
+                gal3_tag: 'Island Hopping',
+                gal4_tag: 'Nusa Penida',
+                steps_subtitle: 'Mudah & Cepat',
+                steps_title: '3 Langkah Liburan Nyaman',
+                step1_title: 'Pilih Paket atau Rute',
+                step1_desc: 'Tentukan paket favorit atau ajukan itinerary custom sesuai waktu liburan Anda.',
+                step2_title: 'Konfirmasi via WhatsApp',
+                step2_desc: 'Diskusikan detail penjemputan, jumlah peserta, dan harga transparan tanpa biaya tersembunyi.',
+                step3_title: 'Nikmati Perjalanan',
+                step3_desc: 'Driver profesional menjemput tepat waktu dengan armada bersih dan siap memandu Anda.',
+                feat_subtitle: 'Mengapa Memilih Kami',
+                feat_title: 'Keunggulan Anjani Tour',
+                feat_desc: 'Kami berkomitmen memberikan perjalanan yang aman, nyaman, dan berkesan di setiap destinasi.',
+                feat1_title: 'Armada Terawat',
+                feat1_desc: 'Kendaraan bersih, full AC, dan rutin diperiksa demi kenyamanan perjalanan Anda.',
+                feat2_title: 'Pemandu Berpengalaman',
+                feat2_desc: 'Supir dan pemandu wisata ramah yang menguasai rute lokal serta bahasa asing.',
+                feat3_title: 'Harga Transparan',
+                feat3_desc: 'Tanpa biaya tersembunyi, seluruh fasilitas tercantum jelas sejak awal pemesanan.',
+                feat4_title: 'Jadwal Fleksibel',
+                feat4_desc: 'Itinerary dapat disesuaikan dengan keinginan, waktu, dan anggaran rombongan Anda.',
+                testi_subtitle: 'Cerita Pelanggan',
+                testi_title: 'Kata Mereka Tentang Kami',
+                testi_desc: 'Kepuasan wisatawan adalah prioritas utama kami di setiap perjalanan.',
+                testi_avg_label: 'Skor rata-rata tamu',
+                testi1_quote: '"Pelayanan sangat ramah dan tepat waktu. Supir sangat mengenal rute terbaik di Ubud sehingga kami terhindar dari macet."',
+                testi1_role: 'Wisatawan Jakarta',
+                testi2_quote: '"Mobil sangat bersih dan nyaman untuk perjalanan keluarga besar kami. Anak-anak senang sekali selama liburan di Bali."',
+                testi2_role: 'Liburan Keluarga, Surabaya',
+                testi3_quote: '"Komunikasi cepat dan itinerary sangat tertata. Pasti akan memesan lagi dengan Anjani Tour saat kembali ke Bali."',
+                testi3_role: 'Wisatawan Tokyo',
+                faq_subtitle: 'Pertanyaan Umum',
+                faq_title: 'Yang Sering Ditanyakan',
+                faq1_q: 'Apakah semua tour bersifat privat atau digabung dengan tamu lain?',
+                faq1_a: 'Seluruh perjalanan bersama Anjani Tour bersifat privat (tidak digabung), sehingga waktu berangkat, durasi di setiap destinasi, dan tempat makan bisa disesuaikan dengan kenyamanan rombongan Anda.',
+                faq2_q: 'Area mana saja yang dilayani untuk penjemputan hotel atau bandara?',
+                faq2_a: 'Kami melayani penjemputan dari Bandara Ngurah Rai, Ubud, Kuta, Seminyak, Canggu, Sanur, Nusa Dua, Jimbaran, Uluwatu, hingga wilayah lain di seluruh Bali berdasarkan konfirmasi sebelumnya.',
+                faq3_q: 'Bagaimana cara memesan dan mengubah jadwal perjalanan?',
+                faq3_a: 'Cukup klik tombol WhatsApp atau gunakan formulir perencanaan perjalanan. Perubahan jadwal dapat dikonsultasikan langsung dengan tim kami sebelum hari keberangkatan.',
+                faq4_q: 'Apakah tersedia driver yang bisa berbahasa Inggris atau Jepang?',
+                faq4_a: 'Ya, tim driver dan pemandu wisata kami terbiasa melayani tamu domestik maupun mancanegara. Sampaikan preferensi bahasa Anda saat menghubungi kami agar kami pilihkan pemandu yang paling sesuai.',
+                contact_subtitle: 'Hubungi Kami',
+                contact_title: 'Siap Merencanakan Liburan Impian Anda?',
+                contact_desc: 'Konsultasikan kebutuhan transportasi dan paket wisata Anda secara gratis bersama tim Anjani Tour And Transport.',
+                contact_btn_wa: 'Chat via WhatsApp',
+                contact_loc_label: 'Lokasi',
+                contact_loc_val: 'Bali, Indonesia',
+                contact_phone_label: 'Telepon / WhatsApp',
+                contact_hours_label: 'Jam Operasional',
+                contact_hours_val: 'Setiap Hari, 24 Jam',
+                cf_title: 'Kirim Pesan Cepat',
+                cf_name_label: 'Nama Anda',
+                cf_msg_label: 'Rencana Destinasi / Pertanyaan',
+                footer_desc: 'Agen tour dan layanan transportasi terpercaya untuk menjelajahi pesona Pulau Bali dengan nyaman.',
+                footer_nav_title: 'Navigasi',
+                footer_contact_title: 'Kontak Cepat',
+                footer_rights: 'Hak cipta dilindungi.',
+                fab_label: 'Tanya Kami',
+                modal_itinerary_title: 'Highlight Perjalanan',
+                modal_est_label: 'Estimasi Total (per pax × peserta)',
+                modal_book_wa: 'Pesan via WhatsApp',
+                lb_btn: 'Tanya Rute Ini'
+            },
+            en: {
+                nav_home: 'Home',
+                nav_packages: 'Tour Packages',
+                nav_gallery: 'Destinations',
+                nav_features: 'Why Us',
+                nav_testimonials: 'Testimonials',
+                nav_faq: 'FAQ',
+                btn_contact: 'Contact Us',
+                hero_badge: 'Best Holiday Experience 2026',
+                hero_title: 'Explore Stunning Destinations with Anjani Tour',
+                hero_desc: 'Enjoy exclusive travel experiences tailored for your comfort. From authentic local culture to breathtaking natural landscapes.',
+                btn_view_packages: 'View Packages',
+                btn_ask_consultant: 'Ask Consultant',
+                stat_rating: '299+ Happy Reviews',
+                stat_support_title: 'Fast Response',
+                stat_support_desc: 'Ready for pick-up & inquiries anytime',
+                stat_private_title: 'Private Tour',
+                stat_private_desc: 'Flexible pace, never shared',
+                qp_pkg_label: 'Select Package / Service',
+                qp_opt_custom: 'Custom Private Tour (Bali)',
+                qp_date_label: 'Planned Date',
+                qp_guests_label: 'Guests',
+                qp_btn: 'Check Availability',
+                pkg_section_subtitle: 'Featured Packages',
+                pkg_section_title: 'Popular Tour Choices',
+                pkg_section_desc: 'Discover curated itineraries designed to give you an unforgettable travel experience.',
+                filter_all: 'All',
+                filter_culture: 'Culture & Nature',
+                filter_adventure: 'Adventure',
+                filter_transfer: 'Transfer',
+                pkg1_badge: 'Best Seller',
+                pkg1_duration: '8 Hours',
+                pkg1_review: '(120 Reviews)',
+                pkg1_title: 'Ubud Cultural & Nature Escape',
+                pkg1_desc: 'Explore Tegalalang rice terraces, Monkey Forest, traditional art workshops, and a relaxing spa.',
+                pkg2_badge: 'Top Rated',
+                pkg2_duration: '8 Hours',
+                pkg2_review: '(85 Reviews)',
+                pkg2_title: 'Bali Island Adventure & Sunset',
+                pkg2_desc: 'Enjoy thrilling Ayung River rafting, ATV rides, and a spectacular sunset at Uluwatu Temple.',
+                pkg3_badge: '24 Hours',
+                pkg3_duration: 'Pick Up / Drop',
+                pkg3_review: '(94 Reviews)',
+                pkg3_title: 'Airport Pick Up & Drop Off',
+                pkg3_desc: 'Safe, comfortable, and punctual pick-up from Ngurah Rai Airport or drop-off to the airport.',
+                fac_driver: 'Experienced Driver',
+                fac_transport: 'Transport',
+                start_from: 'Starting From',
+                btn_detail: 'Details',
+                btn_book: 'Book Now',
+                custom_title: 'Want Your Own Custom Route?',
+                custom_desc: 'Plan your dream itinerary to Nusa Penida, Bedugul, Kintamani, or Lovina — our team helps tailor the schedule and quote.',
+                custom_btn: 'Plan Free Itinerary',
+                gal_subtitle: 'Destination Inspiration',
+                gal_title: 'The Beauty of Bali & Beyond',
+                gal_desc: 'Tap any photo for a closer look and ask our team about adding it to your route.',
+                gal1_tag: 'Tabanan',
+                gal2_tag: 'South Bali',
+                gal3_tag: 'Island Hopping',
+                gal4_tag: 'Nusa Penida',
+                steps_subtitle: 'Simple & Fast',
+                steps_title: '3 Easy Steps to Travel',
+                step1_title: 'Pick a Tour or Route',
+                step1_desc: 'Choose a popular package or request a custom itinerary that matches your schedule.',
+                step2_title: 'Confirm on WhatsApp',
+                step2_desc: 'Align pick-up location, group size, and transparent pricing with no hidden fees.',
+                step3_title: 'Enjoy Your Journey',
+                step3_desc: 'Your professional driver arrives on time in a clean vehicle ready to guide your day.',
+                feat_subtitle: 'Why Choose Us',
+                feat_title: 'The Anjani Tour Advantage',
+                feat_desc: 'We are committed to delivering safe, comfortable, and memorable journeys at every destination.',
+                feat1_title: 'Well-Maintained Fleet',
+                feat1_desc: 'Clean, fully air-conditioned vehicles inspected regularly for your comfort.',
+                feat2_title: 'Experienced Guides',
+                feat2_desc: 'Friendly drivers and tour guides who know local routes and speak foreign languages.',
+                feat3_title: 'Transparent Pricing',
+                feat3_desc: 'No hidden fees—every facility is clearly listed right from booking.',
+                feat4_title: 'Flexible Schedule',
+                feat4_desc: 'Itineraries can be customized to match your group\'s pace, timing, and budget.',
+                testi_subtitle: 'Guest Stories',
+                testi_title: 'What Our Guests Say',
+                testi_desc: 'Traveler satisfaction is our top priority on every trip.',
+                testi_avg_label: 'Average guest rating',
+                testi1_quote: '"Very friendly and punctual service. Our driver knew the best routes in Ubud so we skipped traffic."',
+                testi1_role: 'Traveler from Jakarta',
+                testi2_quote: '"The car was spotless and comfortable for our big family. The kids had an amazing time in Bali."',
+                testi2_role: 'Family Trip, Surabaya',
+                testi3_quote: '"Fast communication and a well-organized itinerary. We will definitely book Anjani Tour again."',
+                testi3_role: 'Traveler from Tokyo',
+                faq_subtitle: 'Common Questions',
+                faq_title: 'Frequently Asked Questions',
+                faq1_q: 'Are all tours private or shared with other guests?',
+                faq1_a: 'All trips with Anjani Tour are completely private, so your departure time, stop duration, and meal breaks stay tailored to your group.',
+                faq2_q: 'Which areas do you cover for hotel or airport pick-up?',
+                faq2_a: 'We cover Ngurah Rai Airport, Ubud, Kuta, Seminyak, Canggu, Sanur, Nusa Dua, Jimbaran, Uluwatu, and other areas across Bali upon prior confirmation.',
+                faq3_q: 'How can I book or reschedule my trip?',
+                faq3_a: 'Simply tap WhatsApp or use the quick planner above. Schedule adjustments can be coordinated directly with our team before your travel date.',
+                faq4_q: 'Do you have English- or Japanese-speaking drivers?',
+                faq4_a: 'Yes, our drivers and guides regularly welcome local and international travelers. Let us know your preferred language when booking.',
+                contact_subtitle: 'Get in Touch',
+                contact_title: 'Ready to Plan Your Dream Holiday?',
+                contact_desc: 'Consult your transport and tour package needs for free with the Anjani Tour And Transport team.',
+                contact_btn_wa: 'Chat on WhatsApp',
+                contact_loc_label: 'Location',
+                contact_loc_val: 'Bali, Indonesia',
+                contact_phone_label: 'Phone / WhatsApp',
+                contact_hours_label: 'Operating Hours',
+                contact_hours_val: 'Every Day, 24 Hours',
+                cf_title: 'Send a Quick Message',
+                cf_name_label: 'Your Name',
+                cf_msg_label: 'Planned Destinations / Questions',
+                footer_desc: 'A trusted tour agency and transport service to explore the beauty of Bali comfortably.',
+                footer_nav_title: 'Navigation',
+                footer_contact_title: 'Quick Contact',
+                footer_rights: 'All rights reserved.',
+                fab_label: 'Chat With Us',
+                modal_itinerary_title: 'Trip Highlights',
+                modal_est_label: 'Estimated Total (per pax × guests)',
+                modal_book_wa: 'Book on WhatsApp',
+                lb_btn: 'Ask About Route'
+            },
+            ja: {
+                nav_home: 'ホーム',
+                nav_packages: 'ツアー一覧',
+                nav_gallery: '目的地',
+                nav_features: '選ばれる理由',
+                nav_testimonials: 'お客様の声',
+                nav_faq: 'FAQ',
+                btn_contact: 'お問い合わせ',
+                hero_badge: '2026年 最高の旅行体験',
+                hero_title: 'アンジャニツアーで美しい目的地を巡ろう',
+                hero_desc: '快適さを追求した特別な旅行プランをご提供します。本場の文化体験から絶景まで幅広くお楽しみいただけます。',
+                btn_view_packages: 'ツアーを見る',
+                btn_ask_consultant: '相談する',
+                stat_rating: '299件以上の高評価',
+                stat_support_title: '迅速サポート',
+                stat_support_desc: '送迎・ご相談に24時間対応',
+                stat_private_title: '貸切ツアー',
+                stat_private_desc: '他のお客様と混乗しない自由行程',
+                qp_pkg_label: 'プラン・サービス選択',
+                qp_opt_custom: 'オーダーメイド貸切ツアー',
+                qp_date_label: 'ご希望日',
+                qp_guests_label: '人数',
+                qp_btn: '空き状況・料金確認',
+                pkg_section_subtitle: 'おすすめプラン',
+                pkg_section_title: '人気のツアープラン',
+                pkg_section_desc: '忘れられない思い出を作るために厳選されたツアープランをご紹介します。',
+                filter_all: 'すべて',
+                filter_culture: '文化・自然',
+                filter_adventure: 'アクティビティ',
+                filter_transfer: '送迎',
+                pkg1_badge: '一番人気',
+                pkg1_duration: '8時間',
+                pkg1_review: '(120件のレビュー)',
+                pkg1_title: 'ウブド文化＆自然エスケープ',
+                pkg1_desc: 'テガラランのライステラス、モンキーフォレスト、伝統工芸体験、スパを巡る癒やしの旅。',
+                pkg2_badge: '高評価',
+                pkg2_duration: '8時間',
+                pkg2_review: '(85件のレビュー)',
+                pkg2_title: 'バリ島アドベンチャー＆サンセット',
+                pkg2_desc: 'アユン川のラフティング、ATVライド、ウルワツ寺院の絶景サンセットを満喫。',
+                pkg3_badge: '24時間対応',
+                pkg3_duration: 'お迎え / お送り',
+                pkg3_review: '(94件のレビュー)',
+                pkg3_title: '空港ピックアップ＆ドロップオフ',
+                pkg3_desc: 'ングラ・ライ国際空港からのお迎え、または空港へのお送りを安全・快適・時間通りにご提供します。',
+                fac_driver: '経験豊富なドライバー',
+                fac_transport: '専用車送迎',
+                start_from: '料金目安',
+                btn_detail: '詳細',
+                btn_book: '今すぐ予約',
+                custom_title: 'ご希望のルートで自由にご案内',
+                custom_desc: 'ヌサペニダ、ブドゥグル、キンタマーニ、ロヴィナなど、ご希望に合わせて行程とお見積りをご提案します。',
+                custom_btn: '無料でプラン相談',
+                gal_subtitle: 'フォトギャラリー',
+                gal_title: 'バリ島＆周辺の魅力',
+                gal_desc: '写真をタップすると拡大表示され、そのままルート相談ができます。',
+                gal1_tag: 'タバナン',
+                gal2_tag: '南バリ',
+                gal3_tag: '離島トリップ',
+                gal4_tag: 'ヌサペニダ',
+                steps_subtitle: 'かんたん予約',
+                steps_title: '快適な旅までの3ステップ',
+                step1_title: 'プランまたはルート選択',
+                step1_desc: '人気プランを選ぶか、ご希望のオリジナル行程をご相談ください。',
+                step2_title: 'WhatsAppで確認',
+                step2_desc: 'お迎え場所・人数・明朗会計の料金を事前にしっかり確認できます。',
+                step3_title: '安心の旅を満喫',
+                step3_desc: '清潔な専用車とプロのドライバーが時間通りにお迎えにあがります。',
+                feat_subtitle: '選ばれる理由',
+                feat_title: 'アンジャニツアーの強み',
+                feat_desc: '安全で快適、そして心に残る旅をお届けします。',
+                feat1_title: '清潔な専用車',
+                feat1_desc: 'エアコン完備で定期点検済みの車両を快適な状態でお届けします。',
+                feat2_title: '経験豊富なガイド',
+                feat2_desc: '現地の道に詳しく、外国語にも対応した親切なドライバーが同行します。',
+                feat3_title: '明朗会計',
+                feat3_desc: '隠れた追加料金はなく、含まれるサービス内容を事前にお知らせします。',
+                feat4_title: '柔軟なスケジュール',
+                feat4_desc: 'ご希望やご予算に合わせて行程を自由にカスタマイズできます。',
+                testi_subtitle: 'お客様の声',
+                testi_title: 'ご利用いただいた方の感想',
+                testi_desc: 'お客様の満足を第一にサポートしています。',
+                testi_avg_label: 'お客様平均評価',
+                testi1_quote: '「とても親切で時間通りの対応でした。ウブドの抜け道をよく知っていて快適でした。」',
+                testi1_role: 'ジャカルタからの旅行者',
+                testi2_quote: '「車がとても清潔で家族全員快適に過ごせました。子どもたちも大喜びでした。」',
+                testi2_role: 'ご家族旅行（スラバヤ）',
+                testi3_quote: '「連絡が早く行程も丁寧でした。次回のバリ旅行でもぜひお願いしたいです。」',
+                testi3_role: '東京からの旅行者',
+                faq_subtitle: 'よくあるご質問',
+                faq_title: 'ご予約前の疑問にお答えします',
+                faq1_q: 'ツアーは貸切ですか？他のお客様と混乗になりますか？',
+                faq1_a: 'アンジャニツアーのプランはすべて貸切（プライベート）です。出発時間や各スポットの滞在時間も自由に調整できます。',
+                faq2_q: 'ホテルや空港の送迎対応エリアはどこですか？',
+                faq2_a: 'ングラ・ライ空港、ウブド、クタ、スミニャック、チャングー、サヌール、ヌサドゥア、ジンバラン、ウルワツほか、バリ島各地に対応しています。',
+                faq3_q: '予約方法や日程変更はどうすればよいですか？',
+                faq3_a: 'WhatsAppボタンまたはクイック相談フォームからお気軽にご連絡ください。ご出発前の日程変更も柔軟に対応いたします。',
+                faq4_q: '英語や日本語を話せるドライバーはいますか？',
+                faq4_a: 'はい、海外からのゲスト対応に慣れたドライバー・ガイドが在籍しています。ご希望の言語をお知らせください。',
+                contact_subtitle: 'お問い合わせ',
+                contact_title: '理想のバリ旅行を計画しませんか？',
+                contact_desc: '送迎やツアープランのご相談は無料で承っております。お気軽にお問い合わせください。',
+                contact_btn_wa: 'WhatsAppで相談',
+                contact_loc_label: '所在地',
+                contact_loc_val: 'バリ島、インドネシア',
+                contact_phone_label: '電話 / WhatsApp',
+                contact_hours_label: '営業時間',
+                contact_hours_val: '年中無休・24時間',
+                cf_title: 'クイックメッセージ',
+                cf_name_label: 'お名前',
+                cf_msg_label: 'ご希望の目的地・ご質問',
+                footer_desc: 'バリ島の魅力を快適にご案内するツアー・送迎サービスです。',
+                footer_nav_title: 'ナビゲーション',
+                footer_contact_title: 'お問い合わせ',
+                footer_rights: 'All rights reserved.',
+                fab_label: 'チャット相談',
+                modal_itinerary_title: 'ツアーの見どころ',
+                modal_est_label: '概算合計（1名料金 × 人数）',
+                modal_book_wa: 'WhatsAppで予約',
+                lb_btn: 'このルートを相談'
+            }
+        };
+
+        function formatIDR(amount) {
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        }
+
+        function buildWaUrl(message) {
+            return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        function getGenericWaMessage() {
+            if (currentLang === 'en') return 'Hello Anjani Tour, I would like to inquire about your Bali tour packages and transport.';
+            if (currentLang === 'ja') return 'こんにちは、アンジャニツアーのプランや送迎について相談したいです。';
+            return 'Halo Anjani Tour, saya ingin berkonsultasi mengenai paket tour & transportasi.';
+        }
+
+        function getPkgWaMessage(pkgId, dateStr = '', guests = '') {
+            const pkg = packagesData[pkgId];
+            const pkgName = pkg ? translations[currentLang][pkg.titleKey] : translations[currentLang].qp_opt_custom;
+            if (currentLang === 'en') {
+                let msg = `Hello Anjani Tour, I am interested in: ${pkgName}`;
+                if (dateStr) msg += ` on ${dateStr}`;
+                if (guests) msg += ` for ${guests} guest(s)`;
+                return msg + '. Could you share availability and details?';
+            }
+            if (currentLang === 'ja') {
+                let msg = `こんにちは、「${pkgName}」について予約・相談したいです`;
+                if (dateStr) msg += `（希望日: ${dateStr}）`;
+                if (guests) msg += `（人数: ${guests}名）`;
+                return msg + '。';
+            }
+            let msg = `Halo Anjani Tour, saya tertarik dengan: ${pkgName}`;
+            if (dateStr) msg += ` untuk tanggal ${dateStr}`;
+            if (guests) msg += ` (${guests} peserta)`;
+            return msg + '. Mohon informasi ketersediaan dan detailnya.';
+        }
+
+        function updateAllWaLinks() {
+            const genericUrl = buildWaUrl(getGenericWaMessage());
+            document.querySelectorAll('[data-wa-generic]').forEach((a) => {
+                a.href = genericUrl;
+            });
+            document.querySelectorAll('[data-wa-pkg]').forEach((a) => {
+                a.href = buildWaUrl(getPkgWaMessage(a.getAttribute('data-wa-pkg')));
+            });
+        }
+
+        let langTimer;
         function changeLanguage(lang) {
             if (!translations[lang]) return;
-
+            currentLang = lang;
             document.documentElement.lang = lang;
-            const elements = document.querySelectorAll('[data-i18n]');
 
-            elements.forEach((el) => {
-                el.style.opacity = '0';
-            });
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach((el) => { el.style.opacity = '0'; });
 
             clearTimeout(langTimer);
             langTimer = setTimeout(() => {
@@ -676,20 +1802,38 @@
                     }
                     el.style.opacity = '1';
                 });
-            }, 150);
+
+                // Placeholder input form kontak ikut berubah
+                const nameEl = document.getElementById('cf-name');
+                const msgEl = document.getElementById('cf-msg');
+                if (lang === 'en') {
+                    nameEl.placeholder = 'Example: Rina Pratama';
+                    msgEl.placeholder = 'Example: 4 guests looking for an Ubud tour on August 15...';
+                } else if (lang === 'ja') {
+                    nameEl.placeholder = '例：高橋 健司';
+                    msgEl.placeholder = '例：8月15日に大人4名でウブド貸切ツアーを希望します...';
+                } else {
+                    nameEl.placeholder = 'Contoh: Rina Pratama';
+                    msgEl.placeholder = 'Contoh: Kami 4 orang ingin tour Ubud tanggal 15 Agustus...';
+                }
+
+                // Segarkan tombol WA & modal jika terbuka
+                updateAllWaLinks();
+                if (document.getElementById('package-dialog').open) {
+                    populatePackageModal(activeModalPkgId);
+                }
+            }, 130);
 
             ['id', 'en', 'ja'].forEach((code) => {
                 const deskBtn = document.getElementById('lang-' + code);
                 const mobBtn = document.getElementById('mob-lang-' + code);
                 if (deskBtn) {
-                    deskBtn.className = code === lang
-                        ? 'text-anjani-primary font-bold hover:text-anjani-dark transition'
-                        : 'hover:text-anjani-primary transition';
+                    deskBtn.classList.toggle('is-active', code === lang);
                 }
                 if (mobBtn) {
                     mobBtn.className = code === lang
-                        ? 'text-anjani-primary font-bold'
-                        : 'hover:text-anjani-primary';
+                        ? 'px-3 py-1 rounded-full bg-anjani-primary text-white font-semibold'
+                        : 'px-3 py-1 rounded-full text-anjani-muted hover:text-anjani-primary';
                 }
             });
 
@@ -698,7 +1842,19 @@
             } catch (e) {}
         }
 
-        // Toggle Mobile Menu
+        // Navbar scroll state
+        const navbar = document.getElementById('navbar');
+        function updateNavbarState() {
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+        window.addEventListener('scroll', updateNavbarState, { passive: true });
+        updateNavbarState();
+
+        // Mobile menu toggle
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const menuIcon = document.getElementById('menu-icon');
@@ -707,6 +1863,8 @@
             const isHidden = mobileMenu.classList.toggle('hidden');
             menuBtn.setAttribute('aria-expanded', String(!isHidden));
             menuIcon.className = isHidden ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
+            if (!isHidden) navbar.classList.add('scrolled');
+            else updateNavbarState();
         });
 
         mobileMenu.querySelectorAll('a').forEach((link) => {
@@ -714,10 +1872,209 @@
                 mobileMenu.classList.add('hidden');
                 menuBtn.setAttribute('aria-expanded', 'false');
                 menuIcon.className = 'fa-solid fa-bars';
+                updateNavbarState();
             });
         });
 
-        // Muat preferensi bahasa tersimpan (jika ada)
+        // Marquee Pause/Play control (WCAG 2.2.2)
+        const marqueeViewport = document.getElementById('marquee-viewport');
+        const marqueeToggle = document.getElementById('marquee-toggle');
+        const marqueeIcon = document.getElementById('marquee-icon');
+        marqueeToggle.addEventListener('click', () => {
+            const paused = marqueeViewport.classList.toggle('is-paused');
+            marqueeIcon.className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+            marqueeToggle.setAttribute('aria-label', paused ? 'Putar teks berjalan' : 'Jeda teks berjalan');
+        });
+
+        // Filter Paket Tour
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+
+                document.querySelectorAll('#packages-grid .tour-card').forEach((card) => {
+                    const cat = card.getAttribute('data-category');
+                    card.classList.toggle('is-filtered-out', filter !== 'all' && cat !== filter);
+                });
+            });
+        });
+
+        // Quick Trip Planner Form
+        document.getElementById('quick-planner').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pkg = document.getElementById('qp-package').value;
+            const date = document.getElementById('qp-date').value;
+            const guests = document.getElementById('qp-guests').value;
+            window.open(buildWaUrl(getPkgWaMessage(pkg, date, guests)), '_blank', 'noopener,noreferrer');
+        });
+
+        // Contact Form -> WhatsApp
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('cf-name').value.trim();
+            const note = document.getElementById('cf-msg').value.trim();
+            let msg = `Halo Anjani Tour, saya ${name}. ${note}`;
+            if (currentLang === 'en') msg = `Hello Anjani Tour, my name is ${name}. ${note}`;
+            if (currentLang === 'ja') msg = `こんにちは、${name}です。${note}`;
+            window.open(buildWaUrl(msg), '_blank', 'noopener,noreferrer');
+        });
+
+        // Set min date hari ini
+        const todayIso = new Date().toISOString().split('T')[0];
+        document.getElementById('qp-date').min = todayIso;
+        document.getElementById('modal-date').min = todayIso;
+
+        // Top-layer Exit Animation helper (Modern Web Guidance)
+        let supportsDisplayTransition;
+        function canTransitionDisplay() {
+            if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+            if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+                return false;
+            }
+            const probe = document.createElement('div');
+            probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+            document.body.appendChild(probe);
+            getComputedStyle(probe).display;
+            probe.style.display = 'none';
+            supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+            probe.remove();
+            return supportsDisplayTransition;
+        }
+
+        function supportsTopLayerExit() {
+            return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+        }
+
+        async function closeTopLayer(dialog) {
+            if (!dialog.open) return;
+            if (!supportsTopLayerExit()) {
+                dialog.setAttribute('data-closing', '');
+                const animations = dialog.getAnimations({ subtree: true });
+                if (animations.length > 0) {
+                    await Promise.race([
+                        Promise.allSettled(animations.map((a) => a.finished)),
+                        new Promise((r) => setTimeout(r, 400)),
+                    ]);
+                }
+                if (!dialog.hasAttribute('data-closing')) return;
+                dialog.removeAttribute('data-closing');
+            }
+            dialog.close();
+        }
+
+        // Light-dismiss fallback & cancel animation hook untuk semua <dialog closedby="any">
+        document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+            dialog.addEventListener('cancel', (event) => {
+                event.preventDefault();
+                closeTopLayer(dialog);
+            });
+
+            if (!('closedBy' in HTMLDialogElement.prototype)) {
+                const outside = (e) => {
+                    const r = dialog.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+                let pressedOutside = false;
+                dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+                dialog.addEventListener('pointerup', (e) => {
+                    if (pressedOutside && outside(e)) closeTopLayer(dialog);
+                });
+            }
+        });
+
+        // Package Detail Modal
+        function populatePackageModal(pkgId) {
+            const pkg = packagesData[pkgId];
+            if (!pkg) return;
+            activeModalPkgId = pkgId;
+
+            const titleText = translations[currentLang][pkg.titleKey];
+            document.getElementById('modal-pkg-img').src = pkg.img;
+            document.getElementById('modal-pkg-img').alt = titleText;
+            document.getElementById('modal-pkg-title').textContent = titleText;
+            document.getElementById('modal-pkg-desc').textContent = translations[currentLang][pkg.descKey];
+            document.getElementById('modal-pkg-duration').textContent = translations[currentLang][pkg.durationKey];
+            document.getElementById('modal-pkg-rating').textContent = `★ ${pkg.rating} ${translations[currentLang][pkg.reviewKey]}`;
+
+            const list = document.getElementById('modal-pkg-highlights');
+            list.innerHTML = '';
+            pkg.highlights[currentLang].forEach((item) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2.5';
+                li.innerHTML = `<i class="fa-solid fa-circle-check text-anjani-primary mt-0.5 shrink-0" aria-hidden="true"></i><span></span>`;
+                li.querySelector('span').textContent = item;
+                list.appendChild(li);
+            });
+
+            updateModalEstimate();
+        }
+
+        function updateModalEstimate() {
+            const pkg = packagesData[activeModalPkgId];
+            if (!pkg) return;
+            const guestsInput = document.getElementById('modal-guests');
+            const guests = Math.max(1, Math.min(30, parseInt(guestsInput.value || '1', 10)));
+            const date = document.getElementById('modal-date').value;
+            document.getElementById('modal-total-price').textContent = formatIDR(pkg.price * guests);
+            document.getElementById('modal-wa-btn').href = buildWaUrl(getPkgWaMessage(activeModalPkgId, date, guests));
+        }
+
+        function adjustModalGuests(delta) {
+            const input = document.getElementById('modal-guests');
+            const next = Math.max(1, Math.min(30, parseInt(input.value || '1', 10) + delta));
+            input.value = next;
+            updateModalEstimate();
+        }
+
+        document.getElementById('modal-guests').addEventListener('input', updateModalEstimate);
+        document.getElementById('modal-date').addEventListener('change', updateModalEstimate);
+
+        function openPackageModal(pkgId) {
+            const qpDate = document.getElementById('qp-date').value;
+            const qpGuests = document.getElementById('qp-guests').value;
+            if (qpDate) document.getElementById('modal-date').value = qpDate;
+            if (qpGuests) document.getElementById('modal-guests').value = qpGuests;
+            populatePackageModal(pkgId);
+            document.getElementById('package-dialog').showModal();
+        }
+
+        // Gallery Lightbox Modal
+        function openLightbox(itemId) {
+            const item = galleryData[itemId];
+            if (!item) return;
+            document.getElementById('lb-img').src = item.img;
+            document.getElementById('lb-img').alt = item.title;
+            document.getElementById('lb-title').textContent = item.title;
+            document.getElementById('lb-tag').textContent = translations[currentLang][item.tagKey];
+            document.getElementById('lb-desc').textContent = item.desc[currentLang];
+
+            let waMsg = `Halo Anjani Tour, saya ingin menanyakan rute wisata ke ${item.title}.`;
+            if (currentLang === 'en') waMsg = `Hello Anjani Tour, I would like to ask about a tour route to ${item.title}.`;
+            if (currentLang === 'ja') waMsg = `こんにちは、${item.title} を巡るツアールートについて相談したいです。`;
+            document.getElementById('lb-wa-btn').href = buildWaUrl(waMsg);
+
+            document.getElementById('lightbox-dialog').showModal();
+        }
+
+        // Fallback Scroll Reveal untuk browser tanpa CSS scroll-driven view()
+        if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+            matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+            const revealEls = document.querySelectorAll('.reveal');
+            revealEls.forEach((el) => el.classList.add('io-init'));
+            const io = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealEls.forEach((el) => io.observe(el));
+        }
+
+        // Inisialisasi bahasa & link WhatsApp
+        updateAllWaLinks();
         try {
             const savedLang = localStorage.getItem('anjani_lang');
             if (savedLang && savedLang !== 'id' && translations[savedLang]) {
