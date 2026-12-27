@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anjani Tour And Transport — Agen Tour &amp; Travel Bali</title>
-    <meta name="description" content="Jelajahi keindahan Ubud dan seluruh penjuru Bali bersama Anjani Tour And Transport. Paket wisata privat, sopir berpengalaman, harga transparan, dan layanan antar-jemput bandara 24/7.">
+    <title>Anjani Tour And Transport — Bali Tour &amp; Travel Agency</title>
+    <meta name="description" content="Explore the beauty of Ubud and all corners of Bali with Anjani Tour And Transport. Private tour packages, experienced drivers, transparent pricing, and 24/7 airport transfers.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E98B50'/%3E%3Cstop offset='100%25' stop-color='%23BC4F4F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23FEF2A0' stroke-width='3'/%3E%3Cpolygon points='32,16 38,32 32,48 26,32' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23BC4F4F'/%3E%3C/svg%3E">
 
     <!-- Tailwind CSS CDN -->
@@ -1277,7 +1277,7 @@
 
     <script>
         const WA_NUMBER = '6281547360113';
-        let currentLang = 'id';
+        let currentLang = 'en';
         let activeModalPkgId = 'ubud';
 
         // Data paket (harga & ulasan tetap sesuai data asli)
@@ -1780,46 +1780,41 @@
             });
         }
 
-        let langTimer;
-        function changeLanguage(lang) {
-            if (!translations[lang]) return;
+        function applyLanguage(lang) {
             currentLang = lang;
             document.documentElement.lang = lang;
 
             const elements = document.querySelectorAll('[data-i18n]');
-            elements.forEach((el) => { el.style.opacity = '0'; });
-
-            clearTimeout(langTimer);
-            langTimer = setTimeout(() => {
-                elements.forEach((el) => {
-                    const key = el.getAttribute('data-i18n');
-                    if (translations[lang][key]) {
-                        el.textContent = translations[lang][key];
-                    }
-                    el.style.opacity = '1';
-                });
-
-                // Placeholder input form kontak ikut berubah
-                const nameEl = document.getElementById('cf-name');
-                const msgEl = document.getElementById('cf-msg');
-                if (lang === 'en') {
-                    nameEl.placeholder = 'Example: Rina Pratama';
-                    msgEl.placeholder = 'Example: 4 guests looking for an Ubud tour on August 15...';
-                } else if (lang === 'ja') {
-                    nameEl.placeholder = '例：高橋 健司';
-                    msgEl.placeholder = '例：8月15日に大人4名でウブド貸切ツアーを希望します...';
-                } else {
-                    nameEl.placeholder = 'Contoh: Rina Pratama';
-                    msgEl.placeholder = 'Contoh: Kami 4 orang ingin tour Ubud tanggal 15 Agustus...';
+            elements.forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
                 }
+                el.style.opacity = '1';
+            });
 
-                // Segarkan tombol WA & modal jika terbuka
-                updateAllWaLinks();
-                if (document.getElementById('package-dialog').open) {
-                    populatePackageModal(activeModalPkgId);
-                }
-            }, 130);
+            // Placeholder input form kontak ikut berubah
+            const nameEl = document.getElementById('cf-name');
+            const msgEl = document.getElementById('cf-msg');
+            if (lang === 'en') {
+                nameEl.placeholder = 'Example: Rina Pratama';
+                msgEl.placeholder = 'Example: 4 guests looking for an Ubud tour on August 15...';
+            } else if (lang === 'ja') {
+                nameEl.placeholder = '例：高橋 健司';
+                msgEl.placeholder = '例：8月15日に大人4名でウブド貸切ツアーを希望します...';
+            } else {
+                nameEl.placeholder = 'Contoh: Rina Pratama';
+                msgEl.placeholder = 'Contoh: Kami 4 orang ingin tour Ubud tanggal 15 Agustus...';
+            }
 
+            // Segarkan tombol WA & modal jika terbuka
+            updateAllWaLinks();
+            if (document.getElementById('package-dialog').open) {
+                populatePackageModal(activeModalPkgId);
+            }
+        }
+
+        function setActiveLangButtons(lang) {
             ['id', 'en', 'ja'].forEach((code) => {
                 const deskBtn = document.getElementById('lang-' + code);
                 const mobBtn = document.getElementById('mob-lang-' + code);
@@ -1832,10 +1827,19 @@
                         : 'px-3 py-1 rounded-full text-anjani-muted hover:text-anjani-primary';
                 }
             });
+        }
 
-            try {
-                localStorage.setItem('anjani_lang', lang);
-            } catch (e) {}
+        let langTimer;
+        function changeLanguage(lang) {
+            if (!translations[lang]) return;
+
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach((el) => { el.style.opacity = '0'; });
+
+            clearTimeout(langTimer);
+            langTimer = setTimeout(() => applyLanguage(lang), 130);
+
+            setActiveLangButtons(lang);
         }
 
         // Navbar scroll state
@@ -2068,14 +2072,9 @@
             revealEls.forEach((el) => io.observe(el));
         }
 
-        // Inisialisasi bahasa & link WhatsApp
-        updateAllWaLinks();
-        try {
-            const savedLang = localStorage.getItem('anjani_lang');
-            if (savedLang && savedLang !== 'id' && translations[savedLang]) {
-                changeLanguage(savedLang);
-            }
-        } catch (e) {}
+        // Inisialisasi bahasa (selalu buka dalam Bahasa Inggris setiap refresh) & link WhatsApp
+        applyLanguage('en');
+        setActiveLangButtons('en');
     </script>
 </body>
 </html>
